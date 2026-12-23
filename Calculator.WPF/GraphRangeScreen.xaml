@@ -5,41 +5,67 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Calculator.WPF"
         mc:Ignorable="d"
-        Title="Graph Range" SizeToContent="WidthAndHeight"
-        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
-    
-    
-    
-    <Grid Margin="15">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="80"/>
-        </Grid.ColumnDefinitions>
+        Title="Graph Range"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" Height="472" Width="467">
+
+
+
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="X min:" Grid.Row="0" Margin="0,0,10,8"/>
-        <TextBox x:Name="XMinBox" Text="-10" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8"/>
+        <Grid Grid.Row="0"> <!-- top row has a subgrid -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.5*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- left side presets -->
+            <TextBlock Grid.Column="0" Text="Presets" HorizontalAlignment="Left" FontSize="25" TextDecorations="Underline"/>
+            <Button x:Name="TrigPresetButton"  Content="Trig" Grid.Column="0" Grid.Row="1"  Margin="10 10 10 10" FontSize="30" Click="TrigPresetButton_Click"/>
+            <Button x:Name="StandardPresetButton" Content="Standard" Grid.Column="0" Grid.Row="2"  Margin="10 10 10 10" FontSize="30" Click="StandardPresetButton_Click"/>
+            
+            <!-- right side dimensions -->
+            <TextBlock Text="Zoom Controls" Grid.Row="0" Grid.Column="2" FontSize="25" TextDecorations="Underline" HorizontalAlignment="Left"/>
+            <Button x:Name="ZoomInButton" Grid.Column="2" Grid.Row="1" Content="Zoom in" Margin="10 10 10 10" FontSize="30" Click="ZoomInButton_Click"/>
+            <Button x:Name="ZoomOutButton" Grid.Column="2" Grid.Row="2" Content="Zoom out" Margin="10 10 10 10" FontSize="30" Click="ZoomOutButton_Click"/>
 
-        <TextBlock Text="X max:" Grid.Row="1" Margin="0,0,10,8"/>
-        <TextBox x:Name="XMaxBox" Text="10" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"/>
+        </Grid>
 
-        <TextBlock Text="Y min:" Grid.Row="2" Margin="0,0,10,8"/>
-        <TextBox x:Name="YMinBox" Text="-10" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"/>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <TextBlock Text="Y max:" Grid.Row="3" Margin="0,0,10,8"/>
-        <TextBox x:Name="YMaxBox" Text="10" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8"/>
+            <TextBox x:Name="XMinInputField"  Grid.Row="0" Grid.Column="0" Margin="10 10 10 10" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="20"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Margin="10 10 10 10" Text=" &lt; x &lt; " FontSize="40" HorizontalAlignment="Center"/>
+            <TextBox x:Name="XMaxInputField" Grid.Row="0" Grid.Column="2" Margin="10 10 10 10" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="20"/>
 
-        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal"
-                    HorizontalAlignment="Right" Margin="0,8,0,0">
-            <Button Content="OK" Width="60" IsDefault="True" Margin="0,0,8,0" Click="Ok_Click"/>
-            <Button Content="Cancel" Width="60" IsCancel="True"/>
-        </StackPanel>
+            <TextBox x:Name="YMinInputField"  Grid.Row="1" Grid.Column="0" Margin="10 10 10 10" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="20"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Margin="10 10 10 10" Text=" &lt; y &lt; " FontSize="40" HorizontalAlignment="Center"/>
+            <TextBox x:Name="YMaxInputField" Grid.Row="1" Grid.Column="2" Margin="10 10 10 10" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="20"/>
+
+            <Button x:Name="OkButton" Content="Ok" Grid.Row="2" Grid.Column="0" Margin="10 10 10 10" FontSize="30" Click="OkButton_Click"/>
+            <Button x:Name="CancelButton" Content="Cancel" Grid.Row="2" Grid.Column="1" Margin="10 10 10 10" FontSize="30" Click="CancelButton_Click"/>
+
+        </Grid>
         
+
     </Grid>
 </Window>

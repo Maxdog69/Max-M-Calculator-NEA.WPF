@@ -93,7 +93,6 @@
         <!-- Side buttons -->
         <StackPanel Grid.Column="0" Grid.RowSpan="3" Background="LightSlateGray">
             <Button x:Name="GraphButton" Content="Graphs" Width="55" Height="75" Margin="3 6 3 6" Click="GraphButton_Click"/>
-            <Button x:Name="FunctionListButton" Content="F(x)" Width="55" Height="75" Margin="3 6 3 6" Click="FunctionListButton_Click" />
             <Button x:Name="SettingsButton" Content="Settings" Width="55" Height="75" Margin="3 6 3 6" />
         </StackPanel>
 
@@ -165,7 +164,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button x:Name="AlphaButton" Content="ALPHA" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="0" />
+            <Button x:Name="FuncListButton" Content="f(x)" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="0" />
             <Button x:Name="VarRecallButton" Content="𝑥" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="1" Command="{Binding KeyCommand}" CommandParameter="VAR"/>
             
             <!-- <Button x:Name="StoreVarButton" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="2" Click="StoreVarButton_Click">
