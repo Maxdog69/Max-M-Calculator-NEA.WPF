@@ -20,14 +20,22 @@ namespace Calculator.WPF
 
         public double varValue { get; private set; }
 
-        public VarStoreScreen()
+
+
+        public VarStoreScreen(double CurrentVarValue, bool HasStoredVar)
         {
             InitializeComponent();
+
+            if (HasStoredVar)
+            {
+                CurrentValueTextBlock.Text = $"Current x = {CurrentVarValue.ToString()}";
+            }
+
         }
 
-        private void Save_Click(object sender, RoutedEventArgs e)
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!double.TryParse(varInputField.Text, out double newX))
+            if (!double.TryParse(VarInputField.Text, out double newX))
             {
                 MessageBox.Show("Variable must be a real number");
                 return;
@@ -35,6 +43,11 @@ namespace Calculator.WPF
             varValue = newX;
             DialogResult = true;
 
+        }
+
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
         }
     }
 }

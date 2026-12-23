@@ -6,22 +6,31 @@
         xmlns:local="clr-namespace:Calculator.WPF"
         mc:Ignorable="d"
         Title="VarStoreScreen" Height="380" Width="429">
+    
+    
     <Grid>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Text="Enter new value for x:" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"/>
-        <TextBox x:Name="varInputField" Grid.Row="1" Text="" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Width="300" FontSize="30"/>
+        <TextBlock x:Name="PromptTextBlock" Grid.Row="0" Text="Please enter the new value for x" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"/>
+        <TextBlock x:Name="CurrentValueTextBlock" Grid.Row="1" Text="x is currently unassigned" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2" FontStyle="Italic"/>
 
-        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0" Grid.RowSpan="2" >
-            <Button Content="Save" Width="50" Height="20" IsDefault="True" Margin="0,0,20,0" Click="Save_Click"/>
-            <Button Content="Cancel" Width="50" Height="20" IsCancel="True"/>
-        </StackPanel>
+        <TextBox x:Name="VarInputField" Grid.Row="2" Text="" Grid.ColumnSpan="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                 HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="10" FontSize="20"/>
 
+
+        <Button x:Name="SaveButton" Content="Save" Grid.Row="3" Grid.Column="0" Click="SaveButton_Click" Margin="10" FontSize="30" />
+        <Button x:Name="CancelButton" Content="Cancel" Grid.Row="3" Grid.Column="1" Margin="10" FontSize="30" Click="CancelButton_Click"/>
 
     </Grid>
 </Window>

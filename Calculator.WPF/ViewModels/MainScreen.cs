@@ -72,7 +72,7 @@ namespace Calculator.WPF.ViewModels
 
             else if (key == "STORE")
             {
-                var VarInput = new VarStoreScreen();
+                var VarInput = new VarStoreScreen(StoredVar, HasStoredVar);
                 if (VarInput.ShowDialog() == true)
                 {
                     StoredVar = VarInput.varValue;
