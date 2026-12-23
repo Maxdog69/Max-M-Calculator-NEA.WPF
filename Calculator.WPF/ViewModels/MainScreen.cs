@@ -61,6 +61,8 @@ namespace Calculator.WPF.ViewModels
             else if (key == "SIN") { CurrentExpression.Insert(FunctionNode.Sin()); }
             else if (key == "COS") { CurrentExpression.Insert(FunctionNode.Cos()); }
             else if (key == "TAN") { CurrentExpression.Insert(FunctionNode.Tan()); }
+            else if (key == "LN") { CurrentExpression.Insert(FunctionNode.Ln()); }
+            else if (key == "LOG") { CurrentExpression.Insert(FunctionNode.Log()); }
             else if (key == "SQRT") { CurrentExpression.Insert(FunctionNode.Sqrt()); }
             else if (key == "EXP") { CurrentExpression.InsertPower(); }
             else if (key == "SQR") { CurrentExpression.InsertSquare(); }
