@@ -13,12 +13,12 @@ namespace Calculator.WPF.Models.Evaluation
         private static readonly Dictionary<string, Func<Fraction, Fraction>> _Functions = new Dictionary<string, Func<Fraction, Fraction>>
 
         {
-            {"sin", FunctionList.sin},
-            {"cos", FunctionList.cos},
-            {"tan", FunctionList.tan},
-            {"sqrt", FunctionList.sqrt },
-            {"ln", FunctionList.ln },
-            {"log", FunctionList.log10 },
+            {"SIN", FunctionList.sin},
+            {"COS", FunctionList.cos},
+            {"TAN", FunctionList.tan},
+            {"SQRT", FunctionList.sqrt },
+            {"LN", FunctionList.ln },
+            {"LOG", FunctionList.log10 },
         };
 
         public static Func<Fraction, Fraction> FetchFunction(string name)

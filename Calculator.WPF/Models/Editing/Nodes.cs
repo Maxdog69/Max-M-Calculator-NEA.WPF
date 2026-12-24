@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows;
 
 namespace Calculator.WPF.Models.Editing
 {
@@ -255,12 +256,11 @@ namespace Calculator.WPF.Models.Editing
 
         public static FunctionNode FromName(string id)
         {
-            if (id == "SIN") { return Named("sin", @"\sin "); }
-            if (id == "COS") { return Named("cos", @"\cos "); }
-            if (id == "TAN") { return Named("tan", @"\tan "); }
-            if (id == "LN") { return Named("ln", @"\ln "); }
-            if (id == "LOG") { return Named("log", @"\log "); }
-            if (id == "SQRT") { return new("sqrt", inner => $@"\sqrt{{{inner}}}"); }
+
+            if (id == "SQRT") { return new("SQRT", inner => $@"\sqrt{{{inner}}}"); }
+
+            else if (FunctionLookup.Names.Contains(id)) { return Named(id, @"\"+id.ToLower()+" "); }
+
             else { throw new InvalidOperationException("Unknown function"); }
         }
 
