@@ -7,6 +7,9 @@ namespace Calculator.WPF.Models.Evaluation
 {
     public static class FunctionLookup
     {
+
+        public static List<string> Names => _Functions.Keys.ToList();
+
         private static readonly Dictionary<string, Func<Fraction, Fraction>> _Functions = new Dictionary<string, Func<Fraction, Fraction>>
 
         {

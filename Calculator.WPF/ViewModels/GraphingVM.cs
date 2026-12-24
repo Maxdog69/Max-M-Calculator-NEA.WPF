@@ -69,10 +69,12 @@ namespace Calculator.WPF.ViewModels
             else if (key == ")") { Expressions[CurrentExpressionEditing].Insert(new ParenNode(')')); }
             else if (key == "PI") { Expressions[CurrentExpressionEditing].Insert(ConstantNode.PI()); }
             else if (key == "E") { Expressions[CurrentExpressionEditing].Insert(ConstantNode.E()); }
-            else if (key == "SIN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.Sin()); }
-            else if (key == "COS") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.Cos()); }
-            else if (key == "TAN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.Tan()); }
-            else if (key == "SQRT") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.Sqrt()); }
+            else if (key == "SIN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
+            else if (key == "COS") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
+            else if (key == "TAN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
+            else if (key == "SQRT") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
+            else if (key == "LN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
+            else if (key == "LOG") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
             else if (key == "EXP") { Expressions[CurrentExpressionEditing].InsertPower(); }
             else if (key == "SQR") { Expressions[CurrentExpressionEditing].InsertSquare(); }
             else if (key == "FRAC") { Expressions[CurrentExpressionEditing].InsertFraction(); }

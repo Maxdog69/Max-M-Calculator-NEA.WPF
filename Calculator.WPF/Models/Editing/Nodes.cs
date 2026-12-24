@@ -247,17 +247,23 @@ namespace Calculator.WPF.Models.Editing
             _slots = new[] { Argument };
         }
 
-        private static FunctionNode Named(string id, string latexName) =>
-            new(id, inner => $@"{latexName}\left({inner}\right)");
+        private static FunctionNode Named(string id, string latexName)
+        {
+            return new(id, inner => $@"{latexName}\left({inner}\right)");
+        }
 
-        public static FunctionNode Sin() => Named("sin", @"\sin ");
-        public static FunctionNode Cos() => Named("cos", @"\cos ");
-        public static FunctionNode Tan() => Named("tan", @"\tan ");
-        public static FunctionNode Ln() => Named("ln", @"\ln ");
-        public static FunctionNode Log() => Named("log", @"\log ");
 
-        public static FunctionNode Sqrt() =>
-            new("sqrt", inner => $@"\sqrt{{{inner}}}");
+        public static FunctionNode FromName(string id)
+        {
+            if (id == "SIN") { return Named("sin", @"\sin "); }
+            if (id == "COS") { return Named("cos", @"\cos "); }
+            if (id == "TAN") { return Named("tan", @"\tan "); }
+            if (id == "LN") { return Named("ln", @"\ln "); }
+            if (id == "LOG") { return Named("log", @"\log "); }
+            if (id == "SQRT") { return new("sqrt", inner => $@"\sqrt{{{inner}}}"); }
+            else { throw new InvalidOperationException("Unknown function"); }
+        }
+
 
         public override IReadOnlyList<Row> Slots => _slots;
 

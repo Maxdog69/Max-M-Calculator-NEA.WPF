@@ -1,0 +1,7 @@
+﻿<Window x:Class="Calculator.WPF.FunctionPickerScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Choose a function" Height="260" Width="360"
+        WindowStartupLocation="CenterOwner">
+    <WrapPanel x:Name="functionPanel" Margin="10"/>
+</Window>

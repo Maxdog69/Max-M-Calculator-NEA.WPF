@@ -58,12 +58,12 @@ namespace Calculator.WPF.ViewModels
             else if (key == "PI") { CurrentExpression.Insert(ConstantNode.PI()); }
             else if (key == "E") { CurrentExpression.Insert(ConstantNode.E()); }
             else if (key == "SD") { ToggleLatestResult(); }
-            else if (key == "SIN") { CurrentExpression.Insert(FunctionNode.Sin()); }
-            else if (key == "COS") { CurrentExpression.Insert(FunctionNode.Cos()); }
-            else if (key == "TAN") { CurrentExpression.Insert(FunctionNode.Tan()); }
-            else if (key == "LN") { CurrentExpression.Insert(FunctionNode.Ln()); }
-            else if (key == "LOG") { CurrentExpression.Insert(FunctionNode.Log()); }
-            else if (key == "SQRT") { CurrentExpression.Insert(FunctionNode.Sqrt()); }
+            else if (key == "SIN") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
+            else if (key == "COS") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
+            else if (key == "TAN") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
+            else if (key == "LN") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
+            else if (key == "LOG") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
+            else if (key == "SQRT") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
             else if (key == "EXP") { CurrentExpression.InsertPower(); }
             else if (key == "SQR") { CurrentExpression.InsertSquare(); }
             else if (key == "FRAC") { CurrentExpression.InsertFraction(); }
