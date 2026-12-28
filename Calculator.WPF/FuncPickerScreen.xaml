@@ -44,7 +44,7 @@
         </Grid.ColumnDefinitions>
 
         <TextBlock Text="Trigonometry" Grid.Row="0" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
-        <Button Grid.Row="1" Grid.Column="0" Tag="ARCSINH" Content="arcsin" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
+        <Button Grid.Row="1" Grid.Column="0" Tag="ARCSIN" Content="arcsin" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
         <Button Grid.Row="1" Grid.Column="1" Tag="ARCCOS"  Content="arccos" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
         <Button Grid.Row="1" Grid.Column="2" Tag="ARCTAN" Content="arctan" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
         <Button Grid.Row="2" Grid.Column="0" Tag="SINH" Content="sinh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>

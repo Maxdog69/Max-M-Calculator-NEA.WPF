@@ -135,17 +135,26 @@ namespace Calculator.WPF.Models.Evaluation
 
         public static double arcsin(double arg)
         {
-            throw new NotImplementedException();
+            if (-1 > arg || arg > 1)
+            {
+                throw new InvalidOperationException("out of domain");
+            }
+            return Math.Asin(arg);
         }
 
         public static double arccos(double arg)
         {
-            throw new NotImplementedException();
+            if (-1 > arg || arg > 1)
+            {
+                throw new InvalidOperationException("out of domain");
+            }
+
+            return Math.Acos(arg);
         }
 
         public static double arctan(double arg)
         {
-            throw new NotImplementedException();
+            return Math.Atan(arg);
         }
 
         //============================================================
@@ -157,23 +166,28 @@ namespace Calculator.WPF.Models.Evaluation
         }
         public static double cosh(double arg)
         {
-            throw new NotImplementedException();
+            return Math.Cosh(arg);
         }
         public static double tanh(double arg)
         {
-            throw new NotImplementedException();
+            return Math.Tanh(arg);
         }
         public static double arcsinh(double arg)
         {
-            throw new NotImplementedException();
+            return Math.Asinh(arg);
         }
         public static double arccosh(double arg)
         {
-            throw new NotImplementedException();
+            return Math.Acosh(arg);
         }
         public static double arctanh(double arg)
         {
-            throw new NotImplementedException();
+            if (arg > 1 || arg < -1)
+            {
+                throw new InvalidOperationException("Outside of domain");
+            }
+
+            return Math.Atanh(arg);
         }
 
         //============================================================

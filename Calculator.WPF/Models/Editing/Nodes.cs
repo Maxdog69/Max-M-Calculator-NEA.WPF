@@ -259,7 +259,15 @@ namespace Calculator.WPF.Models.Editing
 
             if (id == "SQRT") { return new("SQRT", inner => $@"\sqrt{{{inner}}}"); }
 
-            else if (FunctionLookup.Names.Contains(id)) { return Named(id, @"\"+id.ToLower()+" "); }
+            else if (FunctionLookup.Names.Contains(id))
+            {
+                return Named(id, @"\mathrm{" + id.ToLower() + @"}\, ");
+            }
+
+            else if (FunctionLookup.Names.Contains(id)) 
+            { 
+                return Named(id, @"\"+id.ToLower()+" ");
+            }
 
             else { throw new InvalidOperationException("Unknown function"); }
         }
