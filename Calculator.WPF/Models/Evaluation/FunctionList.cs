@@ -45,7 +45,7 @@ namespace Calculator.WPF.Models.Evaluation
             {"ISPRIME", FunctionList.isprime },//!
 
             //stats
-            {"FACT", FunctionList.fact },//!
+            {"FACT", FunctionList.fact },
             {"PERMUTE", FunctionList.permute },//!
             {"CHOOSE", FunctionList.choose },//!
 
@@ -248,7 +248,27 @@ namespace Calculator.WPF.Models.Evaluation
 
         public static double fact(double arg)
         {
-            throw new NotImplementedException();
+
+
+            if (double.IsInteger(arg) && arg >= 0)
+            {
+                int x = (int)arg;
+                if (x == 1 || x == 0)
+                {
+                    return 1;
+                }
+                else if (x >= 19)
+                {
+                    throw new InvalidOperationException("factorial input too large");
+                }
+                else
+                {
+                    return arg * fact(arg - 1);
+                }
+
+
+            }
+            else throw new InvalidOperationException("Out of domain");
         }
         public static double choose(double arg)
         {
