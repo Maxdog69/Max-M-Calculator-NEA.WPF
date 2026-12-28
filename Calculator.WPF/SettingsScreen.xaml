@@ -1,0 +1,112 @@
+﻿<Window x:Class="Calculator.WPF.SettingsScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calculator.WPF"
+        mc:Ignorable="d"
+        Title="SettingsScreen" Height="600" Width="800">
+
+    <Window.Resources>
+        <Style x:Key="SettingLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        
+        <Style x:Key="BorderStyle" TargetType="Rectangle">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Stroke" Value="Gray"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeDashArray" Value="2 2"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+        </Style>
+
+        <Style x:Key="ExitButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <Style x:Key="OptionButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="LightSlateGray"/>
+            <Setter Property="BorderThickness" Value="4"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+        </Style>
+        
+        
+        
+    </Window.Resources>
+    
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Settings" TextDecorations="Underline" VerticalAlignment="Bottom" Margin="10" FontSize="50"/>
+        <Label Content="- Angle Mode" Grid.Row="1" Style="{StaticResource SettingLabelStyle}"/>
+        <Rectangle Grid.ColumnSpan="4" Style="{StaticResource BorderStyle}"/>
+        <Button Content="Deg" Grid.Row="1" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="Rad" Grid.Row="1" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
+
+
+
+        <Label Content="- Rounding mode" Grid.Row="2" Style="{StaticResource SettingLabelStyle}"/>
+        <Rectangle Grid.ColumnSpan="4" Grid.Row="1" Style="{StaticResource BorderStyle}"/>
+        <Button Content="Half Down" Grid.Row="2" Grid.Column="1" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="Half Even" Grid.Row="2" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="Half Up" Grid.Row="2" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+
+
+        <Label Content="- Show gridlines" Grid.Row="3" Style="{StaticResource SettingLabelStyle}"/>
+        <Rectangle Grid.ColumnSpan="4" Grid.Row="2" Style="{StaticResource BorderStyle}"/>
+        <Button Content="Yes" Grid.Row="3" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="No" Grid.Row="3" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+
+        <Label Content="- Constant precision" Grid.Row="4" Style="{StaticResource SettingLabelStyle}"/>
+        <Rectangle Grid.ColumnSpan="4" Grid.Row="3" Style="{StaticResource BorderStyle}"/>
+        <Button Content="Low" Grid.Row="4" Grid.Column="1" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="Default" Grid.Row="4" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="High" Grid.Row="4" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+
+
+        <Label Content="- Save between sessions?" Grid.Row="5" Style="{StaticResource SettingLabelStyle}"/>
+        <Rectangle Grid.ColumnSpan="4" Grid.Row="4" Style="{StaticResource BorderStyle}"/>
+        <Button Content="Yes" Grid.Row="5" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
+        <Button Content="No" Grid.Row="5" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+
+
+        <Rectangle Grid.Column="1" Grid.RowSpan="5" Grid.Row="1" HorizontalAlignment="Left" StrokeThickness="1" Width="1"  StrokeDashArray="2 2" VerticalAlignment="Stretch" Stroke="Gray"/>
+
+        <Rectangle Grid.ColumnSpan="4" Grid.Row="5" Style="{StaticResource BorderStyle}"/>
+
+        <Grid Grid.Row="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Ok" Style="{StaticResource ExitButtonStyle}" Background="LightGreen"/>
+            <Button Grid.Column="1" Content="Cancel" Style="{StaticResource ExitButtonStyle}"/>
+
+        </Grid>
+        
+
+
+
+    </Grid>
+</Window>

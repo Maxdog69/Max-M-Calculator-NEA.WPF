@@ -54,5 +54,12 @@ namespace Calculator.WPF
             //}
         }
 
+        private void SettingsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var settings = new SettingsScreen();
+
+            settings.Show();
+
+        }
     }
 }
