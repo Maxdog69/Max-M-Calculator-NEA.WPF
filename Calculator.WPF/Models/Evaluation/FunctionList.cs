@@ -10,7 +10,7 @@ namespace Calculator.WPF.Models.Evaluation
 
         public static List<string> Names => _Functions.Keys.ToList();
 
-        private static readonly Dictionary<string, Func<Fraction, Fraction>> _Functions = new Dictionary<string, Func<Fraction, Fraction>>
+        private static readonly Dictionary<string, Func<double, double>> _Functions = new Dictionary<string, Func<double, double>>
 
         {
             //trig
@@ -59,7 +59,7 @@ namespace Calculator.WPF.Models.Evaluation
 
         };
 
-        public static Func<Fraction, Fraction> FetchFunction(string name)
+        public static Func<double, double> FetchFunction(string name)
         {
             try
             {
@@ -77,13 +77,15 @@ namespace Calculator.WPF.Models.Evaluation
     public static class FunctionList
     {
         const double pi = 3.141592653589793; // also hardcoded want to fix
+        const double Ln2 = 0.6931471805599453;
+        const double Sqrt2 = 1.4142135623730951;
 
         //============================================================
         //NORMAL TRIG:
         //============================================================
-        public static Fraction sin(Fraction arg)
+        public static double sin(double arg)
         {
-            double theta = arg.Magnitude;
+            double theta = arg;
 
             theta = theta % (2 * pi);
             if (theta > pi)
@@ -116,35 +118,32 @@ namespace Calculator.WPF.Models.Evaluation
                 sum += term;
             } // iterative taylor series addition
 
-            return MathTools.convertDoubleToFrac(sum);
+            return sum;
 
         }
 
 
-        public static Fraction cos(Fraction arg)
+        public static double cos(double arg)
         {
-         
-            Fraction sinArg = MathTools.convertDoubleToFrac(pi/2 - arg.Magnitude);
-            
 
-            return sin(sinArg);
+            return sin(pi/2 - arg);
         }
-        public static Fraction tan(Fraction arg)
+        public static double tan(double arg)
         {
             return sin(arg) / cos(arg);
         }
 
-        public static Fraction arcsin(Fraction ag)
+        public static double arcsin(double arg)
         {
             throw new NotImplementedException();
         }
 
-        public static Fraction arccos(Fraction ag)
+        public static double arccos(double arg)
         {
             throw new NotImplementedException();
         }
 
-        public static Fraction arctan(Fraction ag)
+        public static double arctan(double arg)
         {
             throw new NotImplementedException();
         }
@@ -152,27 +151,27 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         //Hyperbolic trig
         //============================================================
-        public static Fraction sinh(Fraction arg)
+        public static double sinh(double arg)
         {
-            return MathTools.convertDoubleToFrac(Math.Sinh(arg.Magnitude));
+            return Math.Sinh(arg);
         }
-        public static Fraction cosh(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction tanh(Fraction ag)
+        public static double cosh(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction arcsinh(Fraction ag)
+        public static double tanh(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction arccosh(Fraction ag)
+        public static double arcsinh(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction arctanh(Fraction ag)
+        public static double arccosh(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double arctanh(double arg)
         {
             throw new NotImplementedException();
         }
@@ -180,51 +179,15 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         //Archie's chemistry
         //============================================================
-        public static Fraction ph(Fraction ag)
+        public static double ph(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction kelvin(Fraction ag)
+        public static double kelvin(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction celsius(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-
-        //============================================================
-        //EXTRA NUMERIC:
-        //============================================================
-        public static Fraction modn(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction abs(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction fib(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction floor(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction ceil(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction logn(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction pix(Fraction ag)
-        {
-            throw new NotImplementedException();
-        }
-        public static Fraction isprime(Fraction ag)
+        public static double celsius(double arg)
         {
             throw new NotImplementedException();
         }
@@ -232,16 +195,52 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         //EXTRA NUMERIC:
         //============================================================
+        public static double modn(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double abs(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double fib(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double floor(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double ceil(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double logn(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double pix(double arg)
+        {
+            throw new NotImplementedException();
+        }
+        public static double isprime(double arg)
+        {
+            throw new NotImplementedException();
+        }
 
-        public static Fraction fact(Fraction ag)
+        //============================================================
+        //EXTRA NUMERIC:
+        //============================================================
+
+        public static double fact(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction choose(Fraction ag)
+        public static double choose(double arg)
         {
             throw new NotImplementedException();
         }
-        public static Fraction permute(Fraction ag)
+        public static double permute(double arg)
         {
             throw new NotImplementedException();
         }
@@ -252,10 +251,10 @@ namespace Calculator.WPF.Models.Evaluation
         //Other essential :
         //============================================================
 
-        public static Fraction sqrt(Fraction arg)
+        public static double sqrt(double arg)
         {
 
-            double x = arg.Magnitude;
+            double x = arg;
 
             if (x < 0)
             {
@@ -283,20 +282,19 @@ namespace Calculator.WPF.Models.Evaluation
                 g = (g + x / g) / 2;
             }
 
-            return MathTools.convertDoubleToFrac(g * scale);
+            return g * scale;
         }
 
-        public static Fraction ln(Fraction arg)
+        public static double ln(double arg)
         {
-            double x = arg.Magnitude;
+            double x = arg;
 
             if (x <= 0)
             {
                 throw new InvalidOperationException("nonpositive logarithm");
             }
 
-            const double Ln2 = 0.6931471805599453;
-            const double Sqrt2 = 1.4142135623730951;
+
 
             // reduce x to m in [1/√2, √2]
             int k = 0;
@@ -312,12 +310,12 @@ namespace Calculator.WPF.Models.Evaluation
                 sum += power / n;
             }
 
-            return MathTools.convertDoubleToFrac(2 * sum + k * Ln2);
+            return (2 * sum + k * Ln2);
         }
 
-        public static Fraction log10(Fraction arg)
+        public static double log10(double arg)
         {
-            Fraction ln10 = ln(new Fraction(10, 1));
+            double ln10 = ln(10);
 
             return ln(arg) / ln10;
         }

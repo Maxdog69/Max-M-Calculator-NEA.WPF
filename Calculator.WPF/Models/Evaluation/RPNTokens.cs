@@ -29,7 +29,7 @@ namespace Calculator.WPF.Models.Evaluation
     public class FuncToken : RPNToken
     {
         public string Identifier;
-        public Func<Fraction, Fraction> ApplyFunc;
+        public Func<double, double> ApplyFunc;
 
         public FuncToken(string identifier)
         {

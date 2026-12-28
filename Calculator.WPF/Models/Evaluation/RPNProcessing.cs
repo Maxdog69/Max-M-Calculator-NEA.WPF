@@ -224,8 +224,9 @@ namespace Calculator.WPF.Models.Evaluation
                 else if (token is FuncToken f)
                 {
                     Fraction arg = outputStack.Pop();
-                    Fraction result = f.ApplyFunc(arg);
-                    outputStack.Push(result);
+                    double result = f.ApplyFunc(arg.Magnitude);
+                    Fraction resultFrac = MathTools.convertDoubleToFrac(result);
+                    outputStack.Push(resultFrac);
 
                 }
             }
