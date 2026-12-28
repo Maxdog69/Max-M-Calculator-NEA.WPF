@@ -13,12 +13,50 @@ namespace Calculator.WPF.Models.Evaluation
         private static readonly Dictionary<string, Func<Fraction, Fraction>> _Functions = new Dictionary<string, Func<Fraction, Fraction>>
 
         {
+            //trig
             {"SIN", FunctionList.sin},
             {"COS", FunctionList.cos},
             {"TAN", FunctionList.tan},
+            {"ARCSIN", FunctionList.arcsin }, //!
+            {"ARCCOS", FunctionList.arccos },//!
+            {"ARCTAN", FunctionList.arctan }, //!
+
+            //hyperbolic trig
+            {"SINH", FunctionList.sinh }, //!
+            {"COSH", FunctionList.cosh }, //!
+            {"TANH", FunctionList.tanh }, //!
+            {"ARCSINH", FunctionList.arcsinh},//!
+            {"ARCCOSH", FunctionList.arccosh }, //!
+            {"ARCTANH", FunctionList.arctanh }, //!
+
+            //chem
+            {"PH", FunctionList.ph }, //!
+            {"KELVIN", FunctionList.kelvin}, //!
+            {"CELSIUS", FunctionList.celsius }, //!
+
+            //extra Numeric
+            {"MODN", FunctionList.modn }, //!
+            {"ABS", FunctionList.abs }, //!
+            {"FIB", FunctionList.fib },//!
+            {"FLOOR", FunctionList.floor},//!
+            {"CEIL", FunctionList.ceil },//!
+            {"LOGN", FunctionList.logn },//!
+            {"PIX", FunctionList.pix },//!
+            {"ISPRIME", FunctionList.isprime },//!
+
+            //stats
+            {"FACT", FunctionList.fact },//!
+            {"PERMUTE", FunctionList.permute },//!
+            {"CHOOSE", FunctionList.choose },//!
+
+
+            // other essential
             {"SQRT", FunctionList.sqrt },
             {"LN", FunctionList.ln },
             {"LOG", FunctionList.log10 },
+
+
+
         };
 
         public static Func<Fraction, Fraction> FetchFunction(string name)
@@ -40,6 +78,9 @@ namespace Calculator.WPF.Models.Evaluation
     {
         const double pi = 3.141592653589793; // also hardcoded want to fix
 
+        //============================================================
+        //NORMAL TRIG:
+        //============================================================
         public static Fraction sin(Fraction arg)
         {
             double theta = arg.Magnitude;
@@ -92,6 +133,124 @@ namespace Calculator.WPF.Models.Evaluation
         {
             return sin(arg) / cos(arg);
         }
+
+        public static Fraction arcsin(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fraction arccos(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fraction arctan(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+        //============================================================
+        //Hyperbolic trig
+        //============================================================
+        public static Fraction sinh(Fraction arg)
+        {
+            return MathTools.convertDoubleToFrac(Math.Sinh(arg.Magnitude));
+        }
+        public static Fraction cosh(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction tanh(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction arcsinh(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction arccosh(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction arctanh(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+        //============================================================
+        //Archie's chemistry
+        //============================================================
+        public static Fraction ph(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction kelvin(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction celsius(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+        //============================================================
+        //EXTRA NUMERIC:
+        //============================================================
+        public static Fraction modn(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction abs(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction fib(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction floor(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction ceil(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction logn(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction pix(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction isprime(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+        //============================================================
+        //EXTRA NUMERIC:
+        //============================================================
+
+        public static Fraction fact(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction choose(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+        public static Fraction permute(Fraction ag)
+        {
+            throw new NotImplementedException();
+        }
+
+
+
+        //============================================================
+        //Other essential :
+        //============================================================
 
         public static Fraction sqrt(Fraction arg)
         {

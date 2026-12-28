@@ -80,10 +80,18 @@ namespace Calculator.WPF.ViewModels
             else if (key == "FRAC") { Expressions[CurrentExpressionEditing].InsertFraction(); }
             else if (key == "GOEND") { Expressions[CurrentExpressionEditing].MoveEnd(); }
             else if (key == "GOHOME") { Expressions[CurrentExpressionEditing].MoveHome(); }
-            else if (key== "VAR") { Expressions[CurrentExpressionEditing].Insert(VariableNode.X()); }
+            else if (key == "VAR") { Expressions[CurrentExpressionEditing].Insert(VariableNode.X()); }
 
             else if (key.StartsWith("EDIT")) { CurrentExpressionEditing = int.Parse(key[4].ToString()) - 1; }
 
+            else if (key == "FUNC")
+            {
+                var FunctionPicker = new FunctionPickerScreen();
+                if (FunctionPicker.ShowDialog() == true)
+                {
+                    Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(FunctionPicker.SelectedFunction));
+                }
+            }
             else if (new[] { "+", "-", "*", "/" }.Contains(key))
             {
                 Expressions[CurrentExpressionEditing].Insert(new OperatorNode(key[0]));

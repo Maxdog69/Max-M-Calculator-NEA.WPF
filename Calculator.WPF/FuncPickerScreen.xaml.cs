@@ -24,17 +24,7 @@ namespace Calculator.WPF
         {
             InitializeComponent();
 
-            foreach (string name in FunctionLookup.Names)
-            {
-                Button button = new Button();
-                button.Content = name;
-                button.Tag = name;
-                button.Width = 70;
-                button.Height = 35;
-                button.Margin = new Thickness(5);
-                button.Click += Function_Click;
-                functionPanel.Children.Add(button);
-            }
+
         }
 
         private void Function_Click(object sender, RoutedEventArgs e)

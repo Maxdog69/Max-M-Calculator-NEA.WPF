@@ -1,7 +1,81 @@
 ﻿<Window x:Class="Calculator.WPF.FunctionPickerScreen"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Choose a function" Height="260" Width="360"
+        Title="Choose a function" Height="700" Width="360"
         WindowStartupLocation="CenterOwner">
-    <WrapPanel x:Name="functionPanel" Margin="10"/>
+
+    <Window.Resources>
+        <Style x:Key="FuncSubHeadingStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="35"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="FuncButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <EventSetter Event="Button.Click" Handler="Function_Click"/>
+        </Style>
+        
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Trigonometry" Grid.Row="0" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
+        <Button Grid.Row="1" Grid.Column="0" Tag="ARCSINH" Content="arcsin" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
+        <Button Grid.Row="1" Grid.Column="1" Tag="ARCCOS"  Content="arccos" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
+        <Button Grid.Row="1" Grid.Column="2" Tag="ARCTAN" Content="arctan" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
+        <Button Grid.Row="2" Grid.Column="0" Tag="SINH" Content="sinh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+        <Button Grid.Row="2" Grid.Column="1" Tag="COSH" Content="cosh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+        <Button Grid.Row="2" Grid.Column="2" Tag="TANH" Content="tanh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+        <Button Grid.Row="3" Grid.Column="0" Tag="ARCSINH" Content="arcsinh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+        <Button Grid.Row="3" Grid.Column="1" Tag="ARCCOSH" Content="arccosh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+        <Button Grid.Row="3" Grid.Column="2" Tag="ARCTANH" Content="arctanh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+
+        <TextBlock Text="Chemistry" Grid.Row="4" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
+        <Button Grid.Row="5" Grid.Column="0" Tag="PH" Content="pH(x)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed"/>
+        <Button Grid.Row="5" Grid.Column="1" Tag="KELVIN" Content="Kelvin(x)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed"/>
+        <Button Grid.Row="5" Grid.Column="2" Tag="CELSIUS"  Content="Celsius(x)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed"/>
+
+        <TextBlock Text="Numerical" Grid.Row="6" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
+        <Button Grid.Row="7" Grid.Column="0" Tag="MODN" Content="mod n" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="7" Grid.Column="1" Tag="ABS" Content="abs" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="7" Grid.Column="2" Tag="FIB" Content="Fib(x)" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="7" Grid.Column="3" Tag="FLOOR" Content="floor" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="8" Grid.Column="0" Tag="CEIL" Content="ceil" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="8" Grid.Column="1" Tag="LOGN" Content="logn" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="8" Grid.Column="2" Tag="PIX" Content="pi(x)" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="8" Grid.Column="3" Tag="ISPRIME" Content="isPrime" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+
+        <TextBlock Text="Statistics" Grid.Row="9" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
+        <Button Grid.Row="10" Grid.Column="0" Tag="FACT" Content="x!" Style="{StaticResource FuncButtonStyle}" Background="LightGreen"/>
+        <Button Grid.Row="10" Grid.Column="1" Tag="CHOOSE" Content="nCr" Style="{StaticResource FuncButtonStyle}" Background="LightGreen"/>
+        <Button Grid.Row="10" Grid.Column="2" Tag="PERMUTE" Content="nPr" Style="{StaticResource FuncButtonStyle}" Background="LightGreen"/>
+
+
+    </Grid>
+    
+    
 </Window>

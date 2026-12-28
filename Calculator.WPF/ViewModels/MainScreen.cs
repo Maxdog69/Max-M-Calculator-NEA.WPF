@@ -104,6 +104,15 @@ namespace Calculator.WPF.ViewModels
                 }
             }
 
+            else if (key == "FUNC")
+            {
+                var FunctionPicker = new FunctionPickerScreen();
+                if (FunctionPicker.ShowDialog() == true)
+                {
+                    CurrentExpression.Insert(FunctionNode.FromName(FunctionPicker.SelectedFunction));
+                }
+            }
+
 
             else if (new[] { "+", "-", "*", "/" }.Contains(key))
             {

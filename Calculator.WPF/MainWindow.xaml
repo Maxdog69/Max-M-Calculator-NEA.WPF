@@ -164,7 +164,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button x:Name="FuncListButton" Content="f(x)" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="0" />
+            <Button x:Name="FuncListButton" Content="f(x)" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="0" Command="{Binding KeyCommand}" CommandParameter="FUNC" />
             <Button x:Name="VarRecallButton" Content="𝑥" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="1" Command="{Binding KeyCommand}" CommandParameter="VAR"/>
             
             <!-- <Button x:Name="StoreVarButton" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="2" Click="StoreVarButton_Click">
