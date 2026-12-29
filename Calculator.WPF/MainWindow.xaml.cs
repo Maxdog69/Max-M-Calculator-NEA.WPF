@@ -22,8 +22,14 @@ namespace Calculator.WPF
         public MainWindow()
         {
             InitializeComponent();
+
             var vm = new MainScreenViewModel();
             DataContext = vm;
+
+            //if (SettingsUtilities.ReadSetting("SaveBetweenSessions") == "no")
+            //{
+            //    SettingsUtilities.ReturnToDefaults();
+            //}
 
         }
 

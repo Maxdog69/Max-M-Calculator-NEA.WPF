@@ -60,34 +60,34 @@
         <TextBlock Text="Settings" TextDecorations="Underline" VerticalAlignment="Bottom" Margin="10" FontSize="50"/>
         <Label Content="- Angle Mode" Grid.Row="1" Style="{StaticResource SettingLabelStyle}"/>
         <Rectangle Grid.ColumnSpan="4" Style="{StaticResource BorderStyle}"/>
-        <Button Content="Deg" Grid.Row="1" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="Rad" Grid.Row="1" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
+        <Button x:Name="DegreeButton" Content="Deg" Tag="deg" Grid.Row="1" Grid.Column="3" Style="{StaticResource OptionButtonStyle}" Click="AngleModeChanged"/>
+        <Button x:Name="RadiansButton" Content="Rad" Tag="rad" Grid.Row="1" Grid.Column="2" Style="{StaticResource OptionButtonStyle}" Click="AngleModeChanged"/>
 
 
 
         <Label Content="- Rounding mode" Grid.Row="2" Style="{StaticResource SettingLabelStyle}"/>
         <Rectangle Grid.ColumnSpan="4" Grid.Row="1" Style="{StaticResource BorderStyle}"/>
-        <Button Content="Half Down" Grid.Row="2" Grid.Column="1" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="Half Even" Grid.Row="2" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="Half Up" Grid.Row="2" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+        <Button x:Name="HalfDownButton" Content="Half Down" Tag="halfdown" Grid.Row="2" Grid.Column="1" Style="{StaticResource OptionButtonStyle}" Click="RoundingModeChanged"/>
+        <Button x:Name="HalfEvenButton" Content="Half Even" Tag="halfeven" Grid.Row="2" Grid.Column="2" Style="{StaticResource OptionButtonStyle}" Click="RoundingModeChanged"/>
+        <Button x:Name="HalfUpButton" Content="Half Up" Tag="halfup" Grid.Row="2" Grid.Column="3" Style="{StaticResource OptionButtonStyle}" Click="RoundingModeChanged"/>
 
 
         <Label Content="- Show gridlines" Grid.Row="3" Style="{StaticResource SettingLabelStyle}"/>
         <Rectangle Grid.ColumnSpan="4" Grid.Row="2" Style="{StaticResource BorderStyle}"/>
-        <Button Content="Yes" Grid.Row="3" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="No" Grid.Row="3" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+        <Button x:Name="GridlinesYesButton" Content="Yes" Tag="yes" Grid.Row="3" Grid.Column="2" Style="{StaticResource OptionButtonStyle}" Click="ShowGridlinesChanged"/>
+        <Button x:Name="GridlinesNoButton" Content="No" Tag="no" Grid.Row="3" Grid.Column="3" Style="{StaticResource OptionButtonStyle}" Click="ShowGridlinesChanged"/>
 
         <Label Content="- Constant precision" Grid.Row="4" Style="{StaticResource SettingLabelStyle}"/>
         <Rectangle Grid.ColumnSpan="4" Grid.Row="3" Style="{StaticResource BorderStyle}"/>
-        <Button Content="Low" Grid.Row="4" Grid.Column="1" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="Default" Grid.Row="4" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="High" Grid.Row="4" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+        <Button x:Name="LowPrecisionButton" Content="Low" Tag="low" Grid.Row="4" Grid.Column="1" Style="{StaticResource OptionButtonStyle}" Click="ConstantPrecisionChanged"/>
+        <Button x:Name="DefaultPrecisionButton" Content="Default" Tag="default" Grid.Row="4" Grid.Column="2" Style="{StaticResource OptionButtonStyle}" Click="ConstantPrecisionChanged"/>
+        <Button x:Name="HighPrecisionButton" Content="High" Tag="high" Grid.Row="4" Grid.Column="3" Style="{StaticResource OptionButtonStyle}" Click="ConstantPrecisionChanged"/>
 
 
         <Label Content="- Save between sessions?" Grid.Row="5" Style="{StaticResource SettingLabelStyle}"/>
         <Rectangle Grid.ColumnSpan="4" Grid.Row="4" Style="{StaticResource BorderStyle}"/>
-        <Button Content="Yes" Grid.Row="5" Grid.Column="2" Style="{StaticResource OptionButtonStyle}"/>
-        <Button Content="No" Grid.Row="5" Grid.Column="3" Style="{StaticResource OptionButtonStyle}"/>
+        <Button x:Name="SaveYesButton" Content="Yes" Tag="yes" Grid.Row="5" Grid.Column="2" Style="{StaticResource OptionButtonStyle}" Click="SaveBetweenSessionsChanged"/>
+        <Button x:Name="SaveNoButton" Content="No" Tag="no" Grid.Row="5" Grid.Column="3" Style="{StaticResource OptionButtonStyle}" Click="SaveBetweenSessionsChanged"/>
 
 
         <Rectangle Grid.Column="1" Grid.RowSpan="5" Grid.Row="1" HorizontalAlignment="Left" StrokeThickness="1" Width="1"  StrokeDashArray="2 2" VerticalAlignment="Stretch" Stroke="Gray"/>
@@ -98,10 +98,12 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0" Content="Ok" Style="{StaticResource ExitButtonStyle}" Background="LightGreen"/>
-            <Button Grid.Column="1" Content="Cancel" Style="{StaticResource ExitButtonStyle}"/>
+            <Button Grid.Column="0" Tag="ok" Content="Ok" Style="{StaticResource ExitButtonStyle}" Background="LightGreen" Click="ExitConditionButtonClicked"/>
+            <Button Grid.Column="1" Tag="resetdefaults" Content="Reset" Style="{StaticResource ExitButtonStyle}" Background="Gray" Click="ResetToDefaultsClicked"/>
+            <Button Grid.Column="2" Tag="cancel" Content="Cancel" Style="{StaticResource ExitButtonStyle}" Click="ExitConditionButtonClicked"/>
 
         </Grid>
         
