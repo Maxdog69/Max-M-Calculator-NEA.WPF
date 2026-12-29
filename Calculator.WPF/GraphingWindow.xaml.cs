@@ -86,7 +86,7 @@ namespace Calculator.WPF
             double axisX = Math.Clamp(ToPx(0), 0, width);
             double axisY = Math.Clamp(ToPy(0), 0, height);
 
-
+            bool ShowGridlines = SettingsUtilities.ReadSetting("ShowGridlines") == "yes";
 
             long firstVerticalLine = (long)Math.Ceiling(_xMin / xStep); // same as below
             long lastVerticalLine = (long)Math.Floor(_xMax / xStep); // _xMax / xStep is how many xSteps right from the origin the last step is, and we floor it because we have to make sure the last line is not beyond xMax
@@ -95,7 +95,10 @@ namespace Calculator.WPF
             {
                 double x = i * xStep; // the x coordinate of a line should be in multiples of x step
                 double px = ToPx(x);
-                AddLine(px, 0, px, height, Brushes.LightGray, 1); // add the line and number at bnoottom
+                if (ShowGridlines)
+                {
+                    AddLine(px, 0, px, height, Brushes.LightGray, 1); // add the line and number at bnoottom
+                }
                 AddLabel(x.ToString("G4"), px+2, Math.Min(axisY + 2, height - 18)); // the random addition/subtraction stuff is just experimenting so the label doesnt sit ON hte line
             }
 
@@ -109,7 +112,11 @@ namespace Calculator.WPF
             {
                 double y = i * yStep;
                 double py = ToPy(y);
-                AddLine(0, py, width, py, Brushes.LightGray, 1);
+
+                if (ShowGridlines)
+                {
+                    AddLine(0, py, width, py, Brushes.LightGray, 1);
+                }
 
                 if (y != 0) // avoid repeating 0 at origin
                 {

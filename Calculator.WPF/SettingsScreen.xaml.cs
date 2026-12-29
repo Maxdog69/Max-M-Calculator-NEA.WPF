@@ -44,22 +44,30 @@ namespace Calculator.WPF
 
         private void UpdateButtons()
         {
-            if (AngleMode == "deg") { DegreeButton.Background = SelectedColour; RadiansButton.Background = UnSelectedColour; }
-            else if (AngleMode == "rad") { DegreeButton.Background = UnSelectedColour; RadiansButton.Background = SelectedColour; }
+            Highlight(AngleMode, DegreeButton, RadiansButton);
+            Highlight(RoundingMode, HalfDownButton, HalfEvenButton, HalfUpButton);
+            Highlight(ShowGridlines, GridlinesYesButton, GridlinesNoButton);
+            Highlight(ConstantPrecision, LowPrecisionButton, DefaultPrecisionButton, HighPrecisionButton);
+            Highlight(SaveBetweenSessions, SaveYesButton, SaveNoButton);
+        }
 
-            if (RoundingMode == "halfup") { HalfUpButton.Background = SelectedColour; HalfEvenButton.Background = UnSelectedColour; HalfDownButton.Background = UnSelectedColour; }
-            else if (RoundingMode == "halfeven") { HalfUpButton.Background = UnSelectedColour; HalfEvenButton.Background = SelectedColour; HalfDownButton.Background = UnSelectedColour; }
-            else if (RoundingMode == "halfdown") { HalfUpButton.Background = UnSelectedColour; HalfEvenButton.Background = UnSelectedColour; HalfDownButton.Background = SelectedColour; }
+        // params lets you pass in any number of buttons
+        private void Highlight(string value, params Button[] buttons)
+        {
+            foreach (Button button in buttons)
+            {
+                if ((string)button.Tag == value)
+                {
+                    button.Background = SelectedColour;
+                }
+                else
+                {
+                    button.Background = UnSelectedColour;
+                }
 
-            if (ShowGridlines == "yes") { GridlinesYesButton.Background = SelectedColour; GridlinesNoButton.Background = UnSelectedColour; }
-            else if (ShowGridlines == "no") { GridlinesYesButton.Background = UnSelectedColour; GridlinesNoButton.Background = SelectedColour; }
 
-            if (ConstantPrecision == "low") { LowPrecisionButton.Background = SelectedColour; DefaultPrecisionButton.Background = UnSelectedColour; HighPrecisionButton.Background = UnSelectedColour; }
-            else if (ConstantPrecision == "default") { LowPrecisionButton.Background = UnSelectedColour; DefaultPrecisionButton.Background = SelectedColour; HighPrecisionButton.Background = UnSelectedColour; }
-            else if (ConstantPrecision == "high") { LowPrecisionButton.Background = UnSelectedColour; DefaultPrecisionButton.Background = UnSelectedColour; HighPrecisionButton.Background = SelectedColour; }
 
-            if (SaveBetweenSessions == "yes") { SaveYesButton.Background = SelectedColour; SaveNoButton.Background = UnSelectedColour; }
-            else if (SaveBetweenSessions == "no") { SaveYesButton.Background = UnSelectedColour; SaveNoButton.Background = SelectedColour; }
+            }
         }
 
         private void AngleModeChanged(object sender, RoutedEventArgs e)
@@ -90,24 +98,23 @@ namespace Calculator.WPF
             SaveBetweenSessions = (string)((Button)sender).Tag;
             UpdateButtons();
         }
-
-        private void ExitConditionButtonClicked(object sender, RoutedEventArgs e)
+        private void OkClicked(object sender, RoutedEventArgs e)
         {
-            string choice = (string)((Button)sender).Tag;
-            if (choice == "ok")
-            {
-                SettingsUtilities.ChangeSettings([AngleMode, RoundingMode, ShowGridlines, ConstantPrecision, SaveBetweenSessions]);
-            }
+            SettingsUtilities.ChangeSettings([AngleMode, RoundingMode, ShowGridlines, ConstantPrecision, SaveBetweenSessions]);
             Close();
+        }
 
+        private void CancelClicked(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
 
         private void ResetToDefaultsClicked(object sender, RoutedEventArgs e)
         {
-            AngleMode = "rad";
-            RoundingMode = "halfup";
-            ShowGridlines = "yes";
-            ConstantPrecision = "default";
+            AngleMode = SettingsUtilities.DefaultAngleMode;
+            RoundingMode = SettingsUtilities.DefaultRoundingMode;
+            ShowGridlines = SettingsUtilities.DefaultShowGridlines;
+            ConstantPrecision = SettingsUtilities.DefaultConstantPrecision;
             SaveBetweenSessions = "yes";
             UpdateButtons();
 

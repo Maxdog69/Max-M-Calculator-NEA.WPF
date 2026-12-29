@@ -13,38 +13,11 @@ namespace Calculator.WPF
     public static class SettingsUtilities
     {
 
-        //// needs to have a set to default, change __ setting, read __ settings
-        //// read method<string, string>
-        //// change method<string, string>
-        //// all settings are {string, string}
+        public const string DefaultAngleMode = "rad";
+        public const string DefaultRoundingMode = "halfup";
+        public const string DefaultShowGridlines = "yes";
+        public const string DefaultConstantPrecision = "default";
 
-        //private static readonly string settingsPath = Path.Combine(AppContext.BaseDirectory, "settings.json");
-
-
-        //public static string ReadSetting(string settingName)
-        //{
-        //    JsonNode json = JsonNode.Parse(File.ReadAllText(settingsPath));
-        //    return json[settingName].ToString();
-
-        //}
-
-
-        //public static void ChangeSettings(List<string> newSettings)
-        //{
-        //    JsonNode json = JsonNode.Parse(File.ReadAllText(settingsPath));
-        //    json["AngleMode"] = newSettings[0];
-        //    json["RoundingMode"] = newSettings[1];
-        //    json["ShowGridlines"] = newSettings[2];
-        //    json["ConstantPrecision"] = newSettings[3];
-        //    json["SaveBetweenSessions"] = newSettings[4];
-        //    File.WriteAllText(settingsPath, json.ToString());
-
-        //}
-
-        //public static void ReturnToDefaults() // this should only run if SaveBetweenSessions is off
-        //{
-        //    ChangeSettings(["rad", "halfup", "yes", "default", "no"]);
-        //}
 
         private static readonly string settingsPath =
                 Path.Combine(AppContext.BaseDirectory, "settings.json");
@@ -67,7 +40,7 @@ namespace Calculator.WPF
 
         public static void ReturnToDefaults()
         {
-            ChangeSettings(["rad", "halfup", "yes", "default", "no"]);
+            ChangeSettings([DefaultAngleMode, DefaultRoundingMode, DefaultShowGridlines, DefaultConstantPrecision, "no"]);
         }
 
         private static JsonNode Load()

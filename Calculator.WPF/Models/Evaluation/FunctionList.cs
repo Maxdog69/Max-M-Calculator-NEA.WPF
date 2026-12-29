@@ -76,6 +76,7 @@ namespace Calculator.WPF.Models.Evaluation
 
     public static class FunctionList
     {
+
         const double pi = 3.141592653589793; // also hardcoded want to fix
         const double Ln2 = 0.6931471805599453;
         const double Sqrt2 = 1.4142135623730951;

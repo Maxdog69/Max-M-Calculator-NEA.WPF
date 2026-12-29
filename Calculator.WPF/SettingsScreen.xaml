@@ -101,9 +101,9 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0" Tag="ok" Content="Ok" Style="{StaticResource ExitButtonStyle}" Background="LightGreen" Click="ExitConditionButtonClicked"/>
+            <Button Grid.Column="0" Tag="ok" Content="Ok" Style="{StaticResource ExitButtonStyle}" Background="LightGreen" Click="OkClicked"/>
             <Button Grid.Column="1" Tag="resetdefaults" Content="Reset" Style="{StaticResource ExitButtonStyle}" Background="Gray" Click="ResetToDefaultsClicked"/>
-            <Button Grid.Column="2" Tag="cancel" Content="Cancel" Style="{StaticResource ExitButtonStyle}" Click="ExitConditionButtonClicked"/>
+            <Button Grid.Column="2" Tag="cancel" Content="Cancel" Style="{StaticResource ExitButtonStyle}" Click="CancelClicked"/>
 
         </Grid>
         
