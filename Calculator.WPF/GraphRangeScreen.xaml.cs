@@ -54,12 +54,23 @@ namespace Calculator.WPF
             DialogResult = true;   // closes the dialog
         }
 
-        private void TrigPresetButton_Click(object sender, RoutedEventArgs e)
+        private void TrigPresetButton_Click(object sender, RoutedEventArgs e) // HARDCODED VALUES
         {
-            XMinInputField.Text = "-7.8539816";
-            XMaxInputField.Text = "7.8539816";
-            YMinInputField.Text = "-1.5";
-            YMaxInputField.Text = "1.5";
+            bool radians = SettingsUtilities.ReadSetting("AngleMode") == "rad";
+            if (radians)
+            {
+                XMinInputField.Text = "-7.8539816";
+                XMaxInputField.Text = "7.8539816";
+                YMinInputField.Text = "-1.5";
+                YMaxInputField.Text = "1.5";
+            }
+            else
+            {
+                XMinInputField.Text = "-580";
+                XMaxInputField.Text = "580";
+                YMinInputField.Text = "-1.5";
+                YMaxInputField.Text = "1.5";
+            }
         }
 
         private void StandardPresetButton_Click(object sender, RoutedEventArgs e)

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
+using System.Windows.Documents;
 
 namespace Calculator.WPF.Models.Evaluation
 {
@@ -81,7 +82,16 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         public static double sin(double arg)
         {
+
+
+            bool radians = SettingsUtilities.ReadSetting("AngleMode") == "rad";
             double theta = arg;
+
+            if (!radians)
+            {
+                theta = theta * (pi / 180);
+            }
+
 
             theta = theta % (2 * pi);
             if (theta > pi)
@@ -119,18 +129,20 @@ namespace Calculator.WPF.Models.Evaluation
         }
 
 
-        public static double cos(double arg)
+        public static double cos(double arg) // already checks for rad/deg bc it just calls sin
         {
-
             return sin(pi/2 - arg);
         }
-        public static double tan(double arg)
+        public static double tan(double arg) // since sin and cos both work for rad/deg, so will tan
         {
             return sin(arg) / cos(arg);
         }
 
         public static double arcsin(double arg) 
         {
+
+            bool radians = SettingsUtilities.ReadSetting("AngleMode") == "rad";
+
             if (arg < -1 || arg > 1)
                 throw new InvalidOperationException("out of domain");
 
@@ -150,7 +162,15 @@ namespace Calculator.WPF.Models.Evaluation
                     break;
             }
 
-            return result;
+            if (!radians)
+            {
+                return result * (180 / pi);
+            }
+            else
+            {
+                return result;
+            }
+
         }
 
         public static double arccos(double arg)
@@ -160,18 +180,41 @@ namespace Calculator.WPF.Models.Evaluation
                 throw new InvalidOperationException("out of domain");
             }
 
-            return pi / 2 - arcsin(arg);
+            bool radians = SettingsUtilities.ReadSetting("AngleMode") == "rad";
+
+            if (!radians)
+            {
+                return (90 - arcsin(arg)) ;
+            }
+            else
+            {
+                return pi / 2 - arcsin(arg);
+            }
         }
 
-        public static double arctan(double arg)
+        public static double arctan(double arg) // really innacurate near -1 and 1 :(
         {
-            if (arg == 0) return 0;
+
+            bool radians = SettingsUtilities.ReadSetting("AngleMode") == "rad";
+
+            if (arg == 0)
+            {
+                return 0;
+            }
 
             if (arg < 0)
+            {
                 return -arctan(-arg);
+            }
 
-            if (arg > 1)
+            if (arg > 1 && radians)
+            {
                 return pi / 2 - arctan(1 / arg);
+            }
+            else if (arg > 1 && !radians)
+            {
+                return 90 - arctan(1 / arg);
+            }
 
             double result = 0;
             double term = arg;
@@ -192,7 +235,14 @@ namespace Calculator.WPF.Models.Evaluation
                 term *= x2;
             }
 
-            return result;
+            if (!radians)
+            {
+                return result * (180 / pi);
+            }
+            else
+            {
+                return result;
+            }
         }
 
         //============================================================
