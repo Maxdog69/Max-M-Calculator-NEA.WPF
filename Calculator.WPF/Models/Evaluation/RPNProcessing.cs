@@ -219,6 +219,18 @@ namespace Calculator.WPF.Models.Evaluation
                     {
                         outputStack.Push(LHS ^ RHS);
                     }
+                    else if (op.Symbol == '%')
+                    {
+                        outputStack.Push(LHS % RHS);
+                    }
+                    else if (op.Symbol == 'C') 
+                    {
+                        outputStack.Push(MathTools.Combination(LHS, RHS));
+                    }
+                    else if (op.Symbol == 'P') 
+                    {
+                        outputStack.Push(MathTools.Permutation(LHS, RHS));
+                    }
                 }
 
                 else if (token is FuncToken f)

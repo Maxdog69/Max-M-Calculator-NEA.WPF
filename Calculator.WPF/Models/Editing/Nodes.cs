@@ -182,6 +182,14 @@ namespace Calculator.WPF.Models.Editing
             {
                 return @"\div";
             }
+            else if (Symbol == '%')
+            {
+                return @"\,\mathrm{mod}\,";
+            }
+            else if (Symbol == 'C' || Symbol == 'P')
+            {
+                return @"\,\mathrm{" + Symbol + @"}\,";
+            }
             else
             {
                 return Symbol.ToString();
@@ -194,9 +202,13 @@ namespace Calculator.WPF.Models.Editing
             {
                 output.Add(new OperatorToken(Symbol, 0));
             }
-            else if (Symbol == '*' || Symbol == '/')
+            else if (Symbol == '*' || Symbol == '/' || Symbol == '%')
             {
                 output.Add(new OperatorToken(Symbol, 1));
+            }
+            else if (Symbol == 'C' || Symbol == 'P')
+            {
+                output.Add(new OperatorToken(Symbol, 2));
             }
 
         }
@@ -259,14 +271,30 @@ namespace Calculator.WPF.Models.Editing
 
             if (id == "SQRT") { return new("SQRT", inner => $@"\sqrt{{{inner}}}"); }
 
+            else if (id == "ABS") { return new("ABS", inner => $@"||{inner}||\,"); }
+
+            else if (id == "FIB") { return Named("FIB", @"\mathrm{Fib}\, "); }
+
+            else if (id == "FLOOR") { return new("FLOOR", inner => $@"\lfloor {inner}\rfloor"); }
+
+            else if (id == "CEIL") { return new("CEIL", inner => $@"\lceil {inner}\rceil"); }
+
+            else if (id == "FACT") { return new("FACT", inner => $@"({inner})!\, "); }
+
+            else if (id == "PIX") { return Named("PIX", @"\pi^{*} "); }
+            else if (id == "PH") { return Named("PH", @"\mathrm{pH}\, "); }
+
+            else if (id=="LOG") { return Named("LOG", @"\mathrm{log_{10}}\, "); }
+
+
+
+            else if (id.Length >= 3 && id.Substring(0,3) == "ARC") { return Named(id,$@"\mathrm{{{id.ToLower().Substring(3)}}}^{{-1}}\, " ); } // prefer to use ^-1 rather than arc in favour of compactness
+
+
+
             else if (FunctionLookup.Names.Contains(id))
             {
                 return Named(id, @"\mathrm{" + id.ToLower() + @"}\, ");
-            }
-
-            else if (FunctionLookup.Names.Contains(id)) 
-            { 
-                return Named(id, @"\"+id.ToLower()+" ");
             }
 
             else { throw new InvalidOperationException("Unknown function"); }

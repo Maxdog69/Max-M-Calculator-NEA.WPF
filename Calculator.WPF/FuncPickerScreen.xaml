@@ -16,6 +16,7 @@
             <Setter Property="FontSize" Value="20"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="200"/>
             <EventSetter Event="Button.Click" Handler="Function_Click"/>
         </Style>
         
@@ -40,39 +41,36 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <TextBlock Text="Trigonometry" Grid.Row="0" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
-        <Button Grid.Row="1" Grid.Column="0" Tag="ARCSIN" Content="arcsin" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
-        <Button Grid.Row="1" Grid.Column="1" Tag="ARCCOS"  Content="arccos" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
-        <Button Grid.Row="1" Grid.Column="2" Tag="ARCTAN" Content="arctan" Style="{StaticResource FuncButtonStyle}" Background="Yellow"/>
-        <Button Grid.Row="2" Grid.Column="0" Tag="SINH" Content="sinh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
-        <Button Grid.Row="2" Grid.Column="1" Tag="COSH" Content="cosh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
-        <Button Grid.Row="2" Grid.Column="2" Tag="TANH" Content="tanh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
-        <Button Grid.Row="3" Grid.Column="0" Tag="ARCSINH" Content="arcsinh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
-        <Button Grid.Row="3" Grid.Column="1" Tag="ARCCOSH" Content="arccosh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
-        <Button Grid.Row="3" Grid.Column="2" Tag="ARCTANH" Content="arctanh" Style="{StaticResource FuncButtonStyle}" Background="Gold"/>
+        <Button Grid.Row="1" Grid.Column="0" Tag="ARCSIN" Content="arcsin" Style="{StaticResource FuncButtonStyle}" Background="Yellow" ToolTip="Returns the inverse sin of 𝑥"/>
+        <Button Grid.Row="1" Grid.Column="1" Tag="ARCCOS"  Content="arccos" Style="{StaticResource FuncButtonStyle}" Background="Yellow" ToolTip="Returns the inverse cos of 𝑥"/>
+        <Button Grid.Row="1" Grid.Column="2" Tag="ARCTAN" Content="arctan" Style="{StaticResource FuncButtonStyle}" Background="Yellow" ToolTip="Returns the inverse tan of 𝑥"/>
+        <Button Grid.Row="2" Grid.Column="0" Tag="SINH" Content="sinh" Style="{StaticResource FuncButtonStyle}" Background="Gold" ToolTip="Returns the hyperbolic sin (sinh) of 𝑥"/>
+        <Button Grid.Row="2" Grid.Column="1" Tag="COSH" Content="cosh" Style="{StaticResource FuncButtonStyle}" Background="Gold" ToolTip="Returns the hyperbolic cos (cosh) of 𝑥"/>
+        <Button Grid.Row="2" Grid.Column="2" Tag="TANH" Content="tanh" Style="{StaticResource FuncButtonStyle}" Background="Gold" ToolTip="Returns the hyperbolic tan (tanh) of 𝑥"/>
+        <Button Grid.Row="3" Grid.Column="0" Tag="ARCSINH" Content="arcsinh" Style="{StaticResource FuncButtonStyle}" Background="Gold" ToolTip="Returns the inverse sinh of 𝑥"/>
+        <Button Grid.Row="3" Grid.Column="1" Tag="ARCCOSH" Content="arccosh" Style="{StaticResource FuncButtonStyle}" Background="Gold" ToolTip="Returns the inverse cosh of 𝑥"/>
+        <Button Grid.Row="3" Grid.Column="2" Tag="ARCTANH" Content="arctanh" Style="{StaticResource FuncButtonStyle}" Background="Gold" ToolTip="Returns the inverse tanh of 𝑥"/>
 
         <TextBlock Text="Chemistry" Grid.Row="4" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
-        <Button Grid.Row="5" Grid.Column="0" Tag="PH" Content="pH(x)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed"/>
-        <Button Grid.Row="5" Grid.Column="1" Tag="KELVIN" Content="Kelvin(x)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed"/>
-        <Button Grid.Row="5" Grid.Column="2" Tag="CELSIUS"  Content="Celsius(x)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed"/>
+        <Button Grid.Row="5" Grid.Column="0" Tag="PH" Content="pH(𝑥)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed" ToolTip="Returns the acidity of a solution where 𝑥 is the molar concentration of hydrogen ions"/>
+        <Button Grid.Row="5" Grid.Column="1" Tag="KELVIN" Content="Kelvin(𝑥)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed" ToolTip="Converts °C -> Kelvin" />
+        <Button Grid.Row="5" Grid.Column="2" Tag="CELSIUS"  Content="Celsius(𝑥)" Style="{StaticResource FuncButtonStyle}" Background="PaleVioletRed" ToolTip="Converts Kelvin -> °C"/>
 
         <TextBlock Text="Numerical" Grid.Row="6" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
-        <Button Grid.Row="7" Grid.Column="0" Tag="MODN" Content="mod n" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="7" Grid.Column="1" Tag="ABS" Content="abs" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="7" Grid.Column="2" Tag="FIB" Content="Fib(x)" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="7" Grid.Column="3" Tag="FLOOR" Content="floor" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="8" Grid.Column="0" Tag="CEIL" Content="ceil" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="8" Grid.Column="1" Tag="LOGN" Content="logn" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="8" Grid.Column="2" Tag="PIX" Content="pi(x)" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
-        <Button Grid.Row="8" Grid.Column="3" Tag="ISPRIME" Content="isPrime" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue"/>
+        <Button Grid.Row="7" Grid.Column="0" Tag="ABS" Content="abs" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue" ToolTip="Returns the magnitude of 𝑥" />
+        <Button Grid.Row="7" Grid.Column="1" Tag="FIB" Content="Fib(n)" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue" ToolTip="Returns the nth fibonacci number"/>
+        <Button Grid.Row="7" Grid.Column="2" Tag="FLOOR" Content="floor" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue" ToolTip="Returns the largest integer ≤ 𝑥"/>
+        <Button Grid.Row="8" Grid.Column="0" Tag="CEIL" Content="ceil" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue" ToolTip="Returns the smallest integer greater than or equal to 𝑥" />
+        <Button Grid.Row="8" Grid.Column="1" Tag="PIX" Content="pi(𝑥)" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue" ToolTip="Returns the number of prime numbers up to and including 𝑥" />
+        <Button Grid.Row="8" Grid.Column="2" Tag="ISPRIME" Content="isPrime" Style="{StaticResource FuncButtonStyle}" Background="CadetBlue" ToolTip="Returns 1 if 𝑥 is prime, 0 if 𝑥 is composite" />
 
         <TextBlock Text="Statistics" Grid.Row="9" Grid.ColumnSpan="4" Style="{StaticResource FuncSubHeadingStyle}"/>
-        <Button Grid.Row="10" Grid.Column="0" Tag="FACT" Content="x!" Style="{StaticResource FuncButtonStyle}" Background="LightGreen"/>
-        <Button Grid.Row="10" Grid.Column="1" Tag="CHOOSE" Content="nCr" Style="{StaticResource FuncButtonStyle}" Background="LightGreen"/>
-        <Button Grid.Row="10" Grid.Column="2" Tag="PERMUTE" Content="nPr" Style="{StaticResource FuncButtonStyle}" Background="LightGreen"/>
+        <Button Grid.Row="10" Grid.Column="0" Tag="FACT" Content="x!" Style="{StaticResource FuncButtonStyle}" Background="LightGreen" ToolTip="Returns 𝑥! : the product of all integers ≤ x "/>
+        <Button Grid.Row="10" Grid.Column="1" Tag="CHOOSE" Content="nCr" Style="{StaticResource FuncButtonStyle}" Background="LightGreen" ToolTip="Returns nCr" />
+        <Button Grid.Row="10" Grid.Column="2" Tag="PERMUTE" Content="nPr" Style="{StaticResource FuncButtonStyle}" Background="LightGreen" ToolTip="Returns nPr"/>
 
 
     </Grid>

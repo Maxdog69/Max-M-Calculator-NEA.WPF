@@ -22,33 +22,28 @@ namespace Calculator.WPF.Models.Evaluation
             {"ARCTAN", FunctionList.arctan }, //!
 
             //hyperbolic trig
-            {"SINH", FunctionList.sinh }, //!
-            {"COSH", FunctionList.cosh }, //!
-            {"TANH", FunctionList.tanh }, //!
-            {"ARCSINH", FunctionList.arcsinh},//!
-            {"ARCCOSH", FunctionList.arccosh }, //!
-            {"ARCTANH", FunctionList.arctanh }, //!
+            {"SINH", FunctionList.sinh }, 
+            {"COSH", FunctionList.cosh }, 
+            {"TANH", FunctionList.tanh }, 
+            {"ARCSINH", FunctionList.arcsinh},
+            {"ARCCOSH", FunctionList.arccosh }, 
+            {"ARCTANH", FunctionList.arctanh }, 
 
             //chem
-            {"PH", FunctionList.ph }, //!
-            {"KELVIN", FunctionList.kelvin}, //!
-            {"CELSIUS", FunctionList.celsius }, //!
+            {"PH", FunctionList.ph },
+            {"KELVIN", FunctionList.kelvin}, 
+            {"CELSIUS", FunctionList.celsius }, 
 
             //extra Numeric
-            {"MODN", FunctionList.modn }, //!
-            {"ABS", FunctionList.abs }, //!
-            {"FIB", FunctionList.fib },//!
-            {"FLOOR", FunctionList.floor},//!
-            {"CEIL", FunctionList.ceil },//!
-            {"LOGN", FunctionList.logn },//!
-            {"PIX", FunctionList.pix },//!
-            {"ISPRIME", FunctionList.isprime },//!
+            {"ABS", FunctionList.abs }, 
+            {"FIB", FunctionList.fib },
+            {"FLOOR", FunctionList.floor},
+            {"CEIL", FunctionList.ceil },
+            {"PIX", FunctionList.pix },
+            {"ISPRIME", FunctionList.isprime },
 
             //stats
             {"FACT", FunctionList.fact },
-            {"PERMUTE", FunctionList.permute },//!
-            {"CHOOSE", FunctionList.choose },//!
-
 
             // other essential
             {"SQRT", FunctionList.sqrt },
@@ -163,23 +158,24 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         public static double sinh(double arg)
         {
-            return Math.Sinh(arg);
+            return (MathTools.exp(arg) - MathTools.exp(-arg)) / 2;
+
         }
         public static double cosh(double arg)
         {
-            return Math.Cosh(arg);
+            return (MathTools.exp(arg) + MathTools.exp(-arg)) / 2;
         }
         public static double tanh(double arg)
         {
-            return Math.Tanh(arg);
+            return sinh(arg) / cosh(arg);
         }
         public static double arcsinh(double arg)
         {
-            return Math.Asinh(arg);
+            return ln(arg + sqrt(MathTools.Power(arg, 2) + 1));
         }
         public static double arccosh(double arg)
         {
-            return Math.Acosh(arg);
+            return ln(arg + sqrt(MathTools.Power(arg, 2) - 1));
         }
         public static double arctanh(double arg)
         {
@@ -188,7 +184,8 @@ namespace Calculator.WPF.Models.Evaluation
                 throw new InvalidOperationException("Outside of domain");
             }
 
-            return Math.Atanh(arg);
+            return 0.5 * ln((1 + arg) / (1 - arg));
+
         }
 
         //============================================================
@@ -196,51 +193,127 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         public static double ph(double arg)
         {
-            throw new NotImplementedException();
+            return -log10(arg);
         }
-        public static double kelvin(double arg)
+        public static double kelvin(double arg) // celsius to degrees
         {
-            throw new NotImplementedException();
+            return arg + 273.15;
         }
         public static double celsius(double arg)
         {
-            throw new NotImplementedException();
+            return arg - 273.15;
         }
 
         //============================================================
         //EXTRA NUMERIC:
         //============================================================
-        public static double modn(double arg)
-        {
-            throw new NotImplementedException();
-        }
+
         public static double abs(double arg)
         {
-            throw new NotImplementedException();
+            if (arg < 0)
+            {
+                return -arg;
+            }
+            else
+            {
+                return arg;
+            }
         }
-        public static double fib(double arg)
+        public static double fib(double arg) // this uses recursion though it is objectively a terrible way of doing it but it works for coursework requirements
         {
-            throw new NotImplementedException();
+
+            if (!double.IsInteger(arg))
+            {
+                throw new InvalidOperationException("out of domain");
+            }
+
+
+            int n = (int)arg;
+
+            if (n > 40) // domain restriction because this method sucks so much
+            {
+                throw new InvalidOperationException("input too large");
+            }
+
+            if (n == 1 || n == 2)
+            {
+                return 1;
+            }
+            else
+            {
+                return fib(n - 1) + fib(n - 2);
+            }
+
+
         }
         public static double floor(double arg)
         {
-            throw new NotImplementedException();
+            return (int)arg;
         }
         public static double ceil(double arg)
         {
-            throw new NotImplementedException();
+
+            int floorArg = (int)arg;
+
+            if (arg > floorArg)
+            {
+                return floorArg + 1;
+            }
+            else
+            {
+                return floorArg;
+            }
+
+
+
         }
-        public static double logn(double arg)
-        {
-            throw new NotImplementedException();
-        }
+
         public static double pix(double arg)
         {
-            throw new NotImplementedException();
+            if (arg <= 0)
+            {
+                return 0;
+            }
+
+            int max = (int)arg;
+
+            int count = 0;
+
+            for (int i = 1; i <= max; i++)
+            {
+                if (isprime(i) == 1)
+                {
+                    count += 1;
+                }
+            }
+
+            return count;
+
+
         }
-        public static double isprime(double arg)
+        public static double isprime(double arg) // returns 0 on ANYTHING that isnt a prime (it works for doubles)
         {
-            throw new NotImplementedException();
+            if (!double.IsInteger(arg) || arg <= 1)
+            {
+                return 0;
+            }
+
+            int intArg = (int)arg;
+
+            if (intArg == 2)
+            {
+                return 1;
+            }
+
+            for (int i = 2; i < sqrt(intArg)+1; i++)
+            {
+                if (intArg % i == 0)
+                {
+                    return 0;
+                }
+            }
+            return 1;
+
         }
 
         //============================================================
@@ -271,15 +344,6 @@ namespace Calculator.WPF.Models.Evaluation
             }
             else throw new InvalidOperationException("Out of domain");
         }
-        public static double choose(double arg)
-        {
-            throw new NotImplementedException();
-        }
-        public static double permute(double arg)
-        {
-            throw new NotImplementedException();
-        }
-
 
 
         //============================================================

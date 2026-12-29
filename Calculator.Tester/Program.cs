@@ -1,5 +1,17 @@
 ﻿using Calculator.WPF.Models;
 
-double result = Math.Sqrt(-1);
+var n = new Fraction(10, 1);
+var r = new Fraction(4, 1);
 
-Console.WriteLine(result);
+
+
+//Console.WriteLine(MathTools.Permutation(n, r));
+
+
+
+
+//Console.WriteLine(MathTools.exp(test));
+
+double a = 10;
+
+Console.WriteLine(MathTools.exp(a));

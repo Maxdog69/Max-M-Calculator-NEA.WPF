@@ -114,10 +114,40 @@ namespace Calculator.WPF.Models
             }
         }
 
+
         public static Fraction operator ^(Fraction a, Fraction b)
         {
-            return MathTools.Exponent(a, b);
+            return MathTools.FracPower(a, b);
         }
+
+        public static Fraction operator %(Fraction a, Fraction b)
+        {
+            double magA = a.Magnitude;
+            double magB = b.Magnitude;
+
+            if (!double.IsInteger(magA) || !double.IsInteger(magB))
+            {
+                throw new InvalidOperationException("Modulo operation is only defined for integers");
+            }
+
+            else
+            {
+                long intA = (long)magA;
+                long intB = (long)magB;
+
+                long result = intA % intB;
+
+                if (result < 0)
+                {
+                    result = intB + result;
+                }
+
+                return new Fraction(result, 1);
+
+            }
+
+        }
+
 
     }
 }

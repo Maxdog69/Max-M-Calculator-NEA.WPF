@@ -70,6 +70,9 @@ namespace Calculator.WPF.ViewModels
             else if (key == "GOEND") { CurrentExpression.MoveEnd(); }
             else if (key == "GOHOME") { CurrentExpression.MoveHome(); }
 
+            else if (key == "NCR") { CurrentExpression.Insert(new OperatorNode('C')); }
+            else if (key == "NPR") { CurrentExpression.Insert(new OperatorNode('P')); }
+
             else if (key == "STORE")
             {
                 var VarInput = new VarStoreScreen(StoredVar, HasStoredVar);
@@ -109,12 +112,24 @@ namespace Calculator.WPF.ViewModels
                 var FunctionPicker = new FunctionPickerScreen();
                 if (FunctionPicker.ShowDialog() == true)
                 {
-                    CurrentExpression.Insert(FunctionNode.FromName(FunctionPicker.SelectedFunction));
+                    if (FunctionPicker.SelectedFunction == "CHOOSE")
+                    {
+                        CurrentExpression.Insert(new OperatorNode('C'));
+                    }
+                    else if (FunctionPicker.SelectedFunction == "PERMUTE")
+                    {
+                        CurrentExpression.Insert(new OperatorNode('P'));
+                    }
+                    else
+                    {
+                        CurrentExpression.Insert(FunctionNode.FromName(FunctionPicker.SelectedFunction));
+                    }
+
                 }
             }
 
 
-            else if (new[] { "+", "-", "*", "/" }.Contains(key))
+            else if (new[] { "+", "-", "*", "/", "%" }.Contains(key))
             {
                 CurrentExpression.Insert(new OperatorNode(key[0]));
             }

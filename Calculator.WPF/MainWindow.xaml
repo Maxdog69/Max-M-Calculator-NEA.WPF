@@ -117,15 +117,6 @@
                 <wpfmath:FormulaControl x:Name="TopExpression" Formula="{Binding ExpressionHistory[0].LaTeX}" Style="{StaticResource LaTeXStyle}"/>
             </Border>
             
-            <!-- THis is experimental as a scroll up:-->
-            <Button Content="Scroll up"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Top"
-                    Padding="5"
-                    Command="{Binding KeyCommand}" CommandParameter="SCROLLUP"/>
-            
 
             <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource BorderStyle}">
                 <wpfmath:FormulaControl x:Name="MidExpression" Formula="{Binding ExpressionHistory[1].LaTeX}" Style="{StaticResource LaTeXStyle}"/>
@@ -248,6 +239,7 @@
             <Button x:Name="MinusButton" Content="-" Style="{StaticResource LowerScreenButton}" Grid.Row="2" Grid.Column="5" Command="{Binding KeyCommand}" CommandParameter="-"/>
             <Button x:Name="TimesButton" Content="×" Style="{StaticResource LowerScreenButton}" Grid.Row="1" Grid.Column="4" Command="{Binding KeyCommand}" CommandParameter="*"/>
             <Button x:Name="DivideButton" Content="÷" Style="{StaticResource LowerScreenButton}" Grid.Row="1" Grid.Column="5" Command="{Binding KeyCommand}" CommandParameter="/"/>
+            <Button x:Name="ModButton" Content="%" Style="{StaticResource LowerScreenButton}" Grid.Row="3" Grid.Column="4" Command="{Binding KeyCommand}" CommandParameter="%"/>
             <Button x:Name="DelButton" Content="⌫" Style="{StaticResource LowerScreenButton}" Grid.Row="0" Grid.Column="4" Command="{Binding KeyCommand}" CommandParameter="DEL"/>
             <Button x:Name="ACButton" Content="AC" Style="{StaticResource LowerScreenButton}" Grid.Row="0" Grid.Column="5" Command="{Binding KeyCommand}" CommandParameter="AC"/>
 

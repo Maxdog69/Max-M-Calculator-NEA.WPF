@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Calculator.WPF.Models.Evaluation;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using XamlMath.Utils;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Calculator.WPF.Models
@@ -139,9 +141,21 @@ namespace Calculator.WPF.Models
 
         }
 
-        public static double MAX(double a, double b)
+        public static int MAX(int a, int b)
         {
             if (a > b)
+            {
+                return a;
+            }
+            else
+            {
+                return b;
+            }
+        }
+
+        public static int MIN(int a, int b)
+        {
+            if (a < b)
             {
                 return a;
             }
@@ -184,63 +198,114 @@ namespace Calculator.WPF.Models
         public static double integerExponentiation(double baseNum, long exponent)
         {
 
+            if (exponent == 0)
+            {
+                if (baseNum == 0)
+                {
+                    throw new InvalidOperationException("0^0 undefined");
+                }
+
+                return 1;
+            }
+
+            if (exponent < 0)
+            {
+                baseNum = 1 / baseNum;
+                exponent = -exponent;
+            }
+
             double result = 1;
 
-            if (exponent == 0)
+            while (exponent > 0)
+            {
+                if (exponent % 2 == 1)
+                {
+                    result *= baseNum;
+                }
+
+                baseNum *= baseNum;
+                exponent /= 2;
+            }
+
+            return result;
+
+        }
+
+
+        public static double exp(double x)
+        {
+            if (x > 250)
+            {
+                throw new InvalidOperationException("input too large");
+            }
+            else if (x < -250)
+            {
+                return 0;
+            }
+            else if (x == 0)
             {
                 return 1;
             }
 
-            for (long i = 0; i < exponent; i++)
+            int squarings = 0;
+
+            while (ABS(x) > 0.5)
             {
-                result = (result * baseNum);
+                x /= 2;
+                squarings += 1;
             }
+
+            double result = 1.0;
+            double term = 1.0;
+
+            for (int n = 1; n <= 100; n++)
+            {
+                term *= x / n;
+                result += term;
+
+                if (ABS(term) < result * 1e-16)
+                {
+                    break;
+                }
+
+            }
+
+            for (int i = 0; i < squarings; i++)
+            {
+                result *= result;
+            }
+
             return result;
+
+
         }
 
-        public static double nthRoot(double basenum, long n, long precision = 100_000)
-        {
-            double x1 = 2;
 
-            for (long i = 0; i < precision; i++)
+        public static double Power(double basenum, double exponent)
+        {
+
+            if (double.IsInteger(exponent))
             {
-                x1 = x1 - (MathTools.integerExponentiation(x1, n) - basenum) / (n * x1);
+                return integerExponentiation(basenum, (int)exponent);
             }
 
-            return x1;
+
+            return exp(exponent * FunctionList.ln(basenum));
+
+
         }
 
 
-        public static Fraction Exponent(Fraction basenum, Fraction exponent)
+
+        public static Fraction FracPower(Fraction basenum, Fraction exponent) // need to get rid of this 
         {
             double b = basenum.Magnitude;
             double e = exponent.Magnitude;
 
-            if (b == 0 && e < 0)
-            {
-                throw new InvalidOperationException("division by 0");
-            }
-            if (b == 0 && e == 0)
-            {
-                throw new InvalidOperationException("0^0 is undefined");
-            }
 
-            double result = Math.Pow(b, e);
-
-            // negative base with a fractional exponent (e.g. (-8)^(1/2)) gives NaN
-            if (double.IsNaN(result))
-            {
-                throw new InvalidOperationException("non-real error");
-            }
-            // overflow, or too big to store in a long inside Fraction
-            if (double.IsInfinity(result))
-            {
-                throw new InvalidOperationException("result too large");
-            }
-
-            return convertDoubleToFrac(result);
+            
+            return convertDoubleToFrac(Power(b, e));
         }
-
 
         public static double sqrt(double n, int PRECISION_MARKER = 100_000)
         {
@@ -253,6 +318,56 @@ namespace Calculator.WPF.Models
             }
 
             return x0;
+        }
+
+        public static Fraction Combination(Fraction n, Fraction r)
+        {
+
+            if (n.Numerator % n.Denominator != 0 || r.Numerator % r.Denominator != 0)
+            {
+                throw new InvalidOperationException("Arguments must be integers");
+            }
+
+            int intN = (int)n.Magnitude;
+            int intR = (int)r.Magnitude;
+
+            intR = MIN(intR, intN - intR); // leverages symmetry of choose function to reduce total number of iterations
+
+
+            if (intR < 0 || intN < 0 || intR > intN)
+                throw new ArgumentException("Invalid values");
+
+            double result = 1;
+
+            for (int i = 1; i <= intR; i++)
+            {
+                result *= (double)(intN - i + 1) / i;
+            }
+
+            return convertDoubleToFrac(result);
+
+
+        }
+        public static Fraction Permutation(Fraction n, Fraction r)
+        {
+
+            if (n.Numerator % n.Denominator != 0 || r.Numerator % r.Denominator != 0)
+            {
+                throw new InvalidOperationException("Arguments must be integers");
+            }
+
+            int intN = (int)n.Magnitude;
+            int intR = (int)r.Magnitude;
+
+            int result = 1;
+
+            for (int i = 0; i < intR; i++)
+            {
+                result *= intN - i;
+            }
+
+            return new Fraction(result, 1);
+
         }
 
 
