@@ -17,9 +17,9 @@ namespace Calculator.WPF.Models.Evaluation
             {"SIN", FunctionList.sin},
             {"COS", FunctionList.cos},
             {"TAN", FunctionList.tan},
-            {"ARCSIN", FunctionList.arcsin }, //!
-            {"ARCCOS", FunctionList.arccos },//!
-            {"ARCTAN", FunctionList.arctan }, //!
+            {"ARCSIN", FunctionList.arcsin }, 
+            {"ARCCOS", FunctionList.arccos },
+            {"ARCTAN", FunctionList.arctan }, 
 
             //hyperbolic trig
             {"SINH", FunctionList.sinh }, 
@@ -129,13 +129,28 @@ namespace Calculator.WPF.Models.Evaluation
             return sin(arg) / cos(arg);
         }
 
-        public static double arcsin(double arg)
+        public static double arcsin(double arg) 
         {
-            if (-1 > arg || arg > 1)
-            {
+            if (arg < -1 || arg > 1)
                 throw new InvalidOperationException("out of domain");
+
+            if (arg == 1) return pi / 2;
+            if (arg == -1) return -pi / 2;
+
+            double result = arg;
+            double term = arg;
+
+            for (int n = 0; n < 1000; n++)
+            {
+                term *= arg * arg * (2.0 * n + 1) * (2.0 * n + 1) / (2.0 * (n + 1) * (2.0 * n + 3));
+
+                result += term;
+
+                if (MathTools.ABS(term) < 1e-16)
+                    break;
             }
-            return Math.Asin(arg);
+
+            return result;
         }
 
         public static double arccos(double arg)
@@ -145,12 +160,39 @@ namespace Calculator.WPF.Models.Evaluation
                 throw new InvalidOperationException("out of domain");
             }
 
-            return Math.Acos(arg);
+            return pi / 2 - arcsin(arg);
         }
 
         public static double arctan(double arg)
         {
-            return Math.Atan(arg);
+            if (arg == 0) return 0;
+
+            if (arg < 0)
+                return -arctan(-arg);
+
+            if (arg > 1)
+                return pi / 2 - arctan(1 / arg);
+
+            double result = 0;
+            double term = arg;
+            double x2 = arg * arg;
+
+            for (int n = 0; n < 1000; n++)
+            {
+                double addition = term / (2 * n + 1);
+
+                if (n % 2 == 0)
+                    result += addition;
+                else
+                    result -= addition;
+
+                if (MathTools.ABS(addition) < 1e-16)
+                    break;
+
+                term *= x2;
+            }
+
+            return result;
         }
 
         //============================================================
