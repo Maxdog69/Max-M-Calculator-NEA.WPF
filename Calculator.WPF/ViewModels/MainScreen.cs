@@ -20,6 +20,8 @@ namespace Calculator.WPF.ViewModels
         private double RecentAnswer;
         private bool HasRecentAnswer = false;
 
+        public MyPriorityQueue<List<string>> SavedExpressions = new(10);
+
         private double StoredVar;
         private bool HasStoredVar = false;
 
@@ -82,6 +84,14 @@ namespace Calculator.WPF.ViewModels
                     HasStoredVar = true;
                 }
             }
+            
+
+            // THE HISTORY IS EXPERIMENTAL AND IM NOT SURE I NEED IT.
+            //else if (key == "HISTORY")
+            //{
+            //    var historyScreen = new ExpressionHistoryScreen(SavedExpressions);
+            //    historyScreen.Show();
+            //}
 
             else if (key == "ANS") 
             {
@@ -149,6 +159,8 @@ namespace Calculator.WPF.ViewModels
 
             CurrentExpression.IsEditing = false;
             ExpressionHistory.Add(CurrentExpression);
+
+            SavedExpressions.Add([CurrentExpression.LaTeX, CurrentExpression.ResultLaTeX]); // current
 
             while (ExpressionHistory.Count > MaxExpressionHistory)
             {

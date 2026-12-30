@@ -7,9 +7,7 @@ using System.Windows;
 
 namespace Calculator.WPF.Models
 {
-    // files includes: nodes, stacks, queue
-
-
+    // files includes: nodes, stacks, priority queue
 
     public class MyNode<T>
     {
@@ -96,81 +94,71 @@ namespace Calculator.WPF.Models
     }
 
 
-    /*
-     * We need a queue to store the previously held expressions in the display of the main screen. Need to think about more
-     */
-    public class MyQueue<T>
+
+    // these queues are also always going to be permanent so might change methods to write to a file?
+    public class MyPriorityQueue<T> // store [expression latex, result latex] and display it. easy
     {
-        private MyNode<T>? _head;
-        private MyNode<T>? _tail;
-        private int _count;
-
-        public void Enqueue(T value)
+        private class QueueItem
         {
-            MyNode<T> newNode = new MyNode<T>(value);
+            public T Value { get; set; }
+            public bool IsPinned { get; set; }
 
-            if (_tail == null) // tail is empty
+            public QueueItem(T value)
             {
-                _head = newNode;
-                _tail = newNode;
+                Value = value;
+                IsPinned = false;
             }
-
-            else
-            {
-                _tail.Next = newNode;
-                _tail = newNode;
-            }
-
-            _count++;
-
         }
 
-        public int length()
+        private readonly List<QueueItem> items = new();
+
+        public int Capacity { get; } // maximum number of items
+
+        public T this[int index] => items[index].Value;
+
+        public int Count => items.Count;
+
+        public MyPriorityQueue(int capacity)
         {
-            return _count;
+            Capacity = capacity;
         }
 
-        public T Dequeue()
+        public void Add(T item)
         {
-
-            if (_head == null)
+            if (items.Count >= Capacity)
             {
-                throw new InvalidOperationException("queue is empty");
-            }
+                int index = items.FindIndex(x => !x.IsPinned);
 
-            MyNode<T> temp = _head;
-            _head = _head.Next;
-
-            if (_head == null)
-            {
-                _tail = null;
-            }
-
-            _count--;
-
-            return temp.data;
-
-        }
-
-        public void displayQueue()
-        {
-            if (_head == null)
-            {
-                Console.WriteLine("queue is empty");
-            }
-            else
-            {
-                var current = _head;
-                while (current.Next != null)
+                if (index == -1)
                 {
-
-                    Console.WriteLine(current.data.ToString());
-                    current = current.Next;
+                    throw new InvalidOperationException("all queue items are pinned cannot add item");
                 }
-                Console.WriteLine(current.data.ToString());
+
+                items.RemoveAt(index);
             }
+
+            items.Add(new QueueItem(item));
         }
 
+        public void RemoveAt(int index)
+        {
+            items.RemoveAt(index);
+        }
+
+        public void PinAt(int index)
+        {
+            items[index].IsPinned = true;
+        }
+
+        public void UnpinAt(int index)
+        {
+            items[index].IsPinned = false;
+        }
+
+        public bool IsPinned(int index)
+        {
+            return items[index].IsPinned;
+        }
     }
 
 

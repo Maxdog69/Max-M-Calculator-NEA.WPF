@@ -14,4 +14,7 @@ var r = new Fraction(4, 1);
 
 double a = 10;
 
-Console.WriteLine(MathTools.exp(a));
+//Console.WriteLine(MathTools.exp(a));
+
+MyPriorityQueue<int> q = new(5);
+q.Add(5);

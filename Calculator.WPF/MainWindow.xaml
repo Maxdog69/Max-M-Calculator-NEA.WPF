@@ -94,6 +94,7 @@
         <StackPanel Grid.Column="0" Grid.RowSpan="3" Background="LightSlateGray">
             <Button x:Name="GraphButton" Content="Graphs" Width="55" Height="75" Margin="3 6 3 6" Click="GraphButton_Click"/>
             <Button x:Name="SettingsButton" Content="Settings" Width="55" Height="75" Margin="3 6 3 6" Click="SettingsButton_Click" />
+            <Button x:Name="HistoryButton" Content="History" Width="55" Height="75" Margin="3 6 3 6" Command="{Binding KeyCommand}" CommandParameter="HISTORY" />
         </StackPanel>
 
         <Button x:Name="ExitButton" Content="X" FontSize="50" Foreground="DarkRed" Background="PaleVioletRed" Width="55" Height="75" Grid.Row="3" VerticalAlignment="Bottom" Click="ExitButton_Click" Margin="3 6 3 6"/>
@@ -155,7 +156,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button x:Name="FuncListButton" Content="f(x)" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="0" Command="{Binding KeyCommand}" CommandParameter="FUNC" />
+            <Button x:Name="FuncListButton" Content="f(x)" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="0" Command="{Binding KeyCommand}" CommandParameter="FUNC" Background="#f2be79"/>
             <Button x:Name="VarRecallButton" Content="𝑥" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="1" Command="{Binding KeyCommand}" CommandParameter="VAR"/>
             
             <!-- <Button x:Name="StoreVarButton" Style="{StaticResource MiddleScreenButton}" Grid.Row="0" Grid.Column="2" Click="StoreVarButton_Click">
@@ -234,7 +235,7 @@
             <Button x:Name="Num9Button" Content="9" Style="{StaticResource LowerScreenButton}" Grid.Row="0" Grid.Column="2" Command="{Binding KeyCommand}" CommandParameter="9"/>
             <Button x:Name="DecimalPointButton" Content="." Style="{StaticResource LowerScreenButton}" Grid.Row="3" Grid.Column="1" Command="{Binding KeyCommand}" CommandParameter="."/>
 
-            <Button x:Name="EqualsButton" Content="=" Style="{StaticResource LowerScreenButton}" Grid.Row="3" Grid.Column="5" Command="{Binding KeyCommand}" CommandParameter="="/>
+            <Button x:Name="EqualsButton" Content="=" Style="{StaticResource LowerScreenButton}" Grid.Row="3" Grid.Column="5" Command="{Binding KeyCommand}" CommandParameter="=" Background="#79e2f2"/>
             <Button x:Name="AddButton" Content="+" Style="{StaticResource LowerScreenButton}" Grid.Row="2" Grid.Column="4" Command="{Binding KeyCommand}" CommandParameter="+"/>
             <Button x:Name="MinusButton" Content="-" Style="{StaticResource LowerScreenButton}" Grid.Row="2" Grid.Column="5" Command="{Binding KeyCommand}" CommandParameter="-"/>
             <Button x:Name="TimesButton" Content="×" Style="{StaticResource LowerScreenButton}" Grid.Row="1" Grid.Column="4" Command="{Binding KeyCommand}" CommandParameter="*"/>

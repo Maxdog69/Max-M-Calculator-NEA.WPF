@@ -71,5 +71,6 @@ namespace Calculator.WPF
             settings.Show();
 
         }
+
     }
 }
