@@ -195,7 +195,7 @@ namespace Calculator.WPF.Models
             }
         }
 
-        public static double integerExponentiation(double baseNum, long exponent)
+        private static double integerExponentiation(double baseNum, long exponent)
         {
 
             if (exponent == 0)

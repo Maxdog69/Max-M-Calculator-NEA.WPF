@@ -73,9 +73,41 @@ namespace Calculator.WPF.Models.Evaluation
     public static class FunctionList
     {
 
-        const double pi = 3.141592653589793; // also hardcoded want to fix
-        const double Ln2 = 0.6931471805599453;
-        const double Sqrt2 = 1.4142135623730951;
+        public static readonly double pi = getPi(); // used verywhere lol
+        public static readonly double Ln2 = getLn2(); // used for ln
+        //const double Sqrt2 = 1.4142135623730951;
+        public static readonly double Sqrt2 = sqrt(2); // used for ln
+
+        //============================================================
+        //Helper stuff:
+        //============================================================
+
+        private static double getPi()
+        {
+            string initialAngleMode = SettingsUtilities.ReadSetting("AngleMode");
+            SettingsUtilities.ChangeOneSetting("AngleMode", "rad");
+            double pi = 16 * arctan(1.0 / 5.0) - 4*arctan(1.0/239.0); // using Machin's formula
+            SettingsUtilities.ChangeOneSetting("AngleMode", initialAngleMode);
+            return pi;
+        }
+
+        static double getLn2(int terms = 25)
+        {
+            const double u = 1.0 / 3.0;
+            const double u2 = u * u;
+
+            double term = u;
+            double sum = 0.0;
+
+            for (int k = 0; k < terms; k++)
+            {
+                sum += term / (2 * k + 1);
+                term *= u2;
+            }
+
+            return 2.0 * sum;
+        }
+
 
         //============================================================
         //NORMAL TRIG:
@@ -452,7 +484,7 @@ namespace Calculator.WPF.Models.Evaluation
                 throw new InvalidOperationException("negative root");
             }
 
-            // scale a into [1, 4), using sqrt(4m) = 2sqrt(m)
+            // scale x into [1, 4), using sqrt(4m) = 2sqrt(m)
             double scale = 1;
             while (x >= 4)
             { 

@@ -27,6 +27,13 @@ namespace Calculator.WPF
             return Load()[settingName]!.ToString();
         }
 
+        public static void ChangeOneSetting(string setting, string newValue)
+        {
+            JsonNode json = Load();
+            json[setting] = newValue;
+            File.WriteAllText(settingsPath, json.ToString());
+        }
+
         public static void ChangeSettings(List<string> newSettings)
         {
             JsonNode json = Load();

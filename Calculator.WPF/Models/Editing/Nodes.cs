@@ -147,8 +147,8 @@ namespace Calculator.WPF.Models.Editing
             _value = value;
         }
 
-        public static ConstantNode PI() => new(@"\pi ", Math.PI);
-        public static ConstantNode E() => new(" e ", Math.E);
+        public static ConstantNode PI() => new(@"\pi ", FunctionList.pi);
+        public static ConstantNode E() => new(" e ", MathTools.exp(1));
 
         public override string ToLaTex(Cursor cursor)
         {
@@ -303,7 +303,7 @@ namespace Calculator.WPF.Models.Editing
 
         public override IReadOnlyList<Row> Slots => _slots;
 
-        public override bool isApproximate => true;
+        public override bool isApproximate => true; 
 
         public override string ToLaTex(Cursor cursor) => _wrap(Argument.ToLaTex(cursor));
 
