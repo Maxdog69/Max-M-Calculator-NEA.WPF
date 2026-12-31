@@ -12,11 +12,11 @@ namespace Calculator.WPF.Models.Evaluation
 
     public class NumberToken : RPNToken
     {
-        public Fraction Value;
+        public double Value;
 
         public NumberToken(double value)
         {
-            Value = MathTools.convertDoubleToFrac(value);
+            Value = value;
         }
 
         public override string ToString()
@@ -84,7 +84,7 @@ namespace Calculator.WPF.Models.Evaluation
     public class VariableToken : RPNToken
     {
         public string Symbol;
-        public Fraction Value;
+        public double Value;
 
         public VariableToken(string symbol)
         {

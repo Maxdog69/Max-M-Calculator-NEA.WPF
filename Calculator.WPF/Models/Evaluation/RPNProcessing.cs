@@ -174,9 +174,9 @@ namespace Calculator.WPF.Models.Evaluation
         }
 
 
-        static public Fraction ComputeRPN(List<RPNToken> RPN)
+        static public double ComputeRPN(List<RPNToken> RPN)
         {
-            MyStack<Fraction> outputStack = new MyStack<Fraction>();
+            MyStack<double> outputStack = new MyStack<double>();
 
             foreach (RPNToken token in RPN)
             {
@@ -190,14 +190,14 @@ namespace Calculator.WPF.Models.Evaluation
                 }
                 else if (token is NegateToken)
                 {
-                    Fraction value = outputStack.Pop();
-                    outputStack.Push(new Fraction(0, 1) - value); // negate the value by subtracting it from 0
+                    double value = outputStack.Pop();
+                    outputStack.Push(-value); // negate the value by subtracting it from 0
                 }
 
                 else if (token is OperatorToken op)
                 {
-                    Fraction RHS = outputStack.Pop();
-                    Fraction LHS = outputStack.Pop();
+                    double RHS = outputStack.Pop();
+                    double LHS = outputStack.Pop();
 
                     if (op.Symbol == '+')
                     {
@@ -217,11 +217,11 @@ namespace Calculator.WPF.Models.Evaluation
                     }
                     else if (op.Symbol == '^')
                     {
-                        outputStack.Push(LHS ^ RHS);
+                        outputStack.Push(MathTools.Power(LHS, RHS));
                     }
                     else if (op.Symbol == '%')
                     {
-                        outputStack.Push(LHS % RHS);
+                        outputStack.Push(MathTools.Mod(LHS, RHS));
                     }
                     else if (op.Symbol == 'C') 
                     {
@@ -235,11 +235,7 @@ namespace Calculator.WPF.Models.Evaluation
 
                 else if (token is FuncToken f)
                 {
-                    Fraction arg = outputStack.Pop();
-                    double result = f.ApplyFunc(arg.Magnitude);
-                    Fraction resultFrac = MathTools.convertDoubleToFrac(result);
-                    outputStack.Push(resultFrac);
-
+                    outputStack.Push(f.ApplyFunc(outputStack.Pop()));
                 }
             }
 

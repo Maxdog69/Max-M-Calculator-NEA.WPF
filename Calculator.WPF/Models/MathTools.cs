@@ -288,7 +288,10 @@ namespace Calculator.WPF.Models
             {
                 return integerExponentiation(basenum, (int)exponent);
             }
-
+            else if (basenum == 0)
+            {
+                return 0;
+            }
 
             return exp(exponent * FunctionList.ln(basenum));
 
@@ -320,16 +323,41 @@ namespace Calculator.WPF.Models
             return x0;
         }
 
-        public static Fraction Combination(Fraction n, Fraction r)
+        public static double Mod(double LHS, double RHS)
         {
 
-            if (n.Numerator % n.Denominator != 0 || r.Numerator % r.Denominator != 0)
+            if (!double.IsInteger(LHS) || !double.IsInteger(RHS))
+            {
+                throw new InvalidOperationException("Modular arithmetic is only defined between integers");
+            }
+            if (RHS <= 1)
+            {
+                throw new InvalidOperationException("Invalid base");
+            }
+
+            int truncatedRemainder = (int)((long)LHS % (long)RHS);
+
+            if (truncatedRemainder < 0)
+            {
+                return RHS + truncatedRemainder;
+            }
+            else
+            {
+                return truncatedRemainder;
+            }
+
+        }
+
+        public static double Combination(double n, double r)
+        {
+
+            if (!double.IsInteger(n) || !double.IsInteger(r))
             {
                 throw new InvalidOperationException("Arguments must be integers");
             }
 
-            int intN = (int)n.Magnitude;
-            int intR = (int)r.Magnitude;
+            int intN = (int)n;
+            int intR = (int)r;
 
             intR = MIN(intR, intN - intR); // leverages symmetry of choose function to reduce total number of iterations
 
@@ -344,29 +372,34 @@ namespace Calculator.WPF.Models
                 result *= (double)(intN - i + 1) / i;
             }
 
-            return convertDoubleToFrac(result);
+            return result; // maybe use Math.Round(result) ?? not sure why
 
 
         }
-        public static Fraction Permutation(Fraction n, Fraction r)
+        public static double Permutation(double n, double r)
         {
-
-            if (n.Numerator % n.Denominator != 0 || r.Numerator % r.Denominator != 0)
+            if (!double.IsInteger(n) || !double.IsInteger(r))
             {
                 throw new InvalidOperationException("Arguments must be integers");
             }
 
-            int intN = (int)n.Magnitude;
-            int intR = (int)r.Magnitude;
+            int intN = (int)n;
+            int intR = (int)r;
 
-            int result = 1;
+            if (r > n || r < 0)
+            {
+                throw new InvalidOperationException("n should be less than or equal to r");
+            }
+
+
+            double result = 1;
 
             for (int i = 0; i < intR; i++)
             {
                 result *= intN - i;
             }
 
-            return new Fraction(result, 1);
+            return result;
 
         }
 

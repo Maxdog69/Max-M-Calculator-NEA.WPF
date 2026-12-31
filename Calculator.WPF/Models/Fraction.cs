@@ -62,6 +62,8 @@ namespace Calculator.WPF.Models
             return $"({Numerator} / {Denominator})";
         }
 
+
+        //THESE OVERRIDES ARE COMPLETELY USELESS NOW that I HAVE REVERTED TO ARITHMETIC USING DOUBLES
         public static Fraction operator +(Fraction a, Fraction b)
         {
             long commonDenominator = MathTools.LCM(a.Denominator, b.Denominator);

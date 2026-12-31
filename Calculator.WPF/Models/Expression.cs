@@ -60,26 +60,38 @@ namespace Calculator.WPF.Models
         {
             get
             {
-                if (_hasError) return @"\text{" + _errorMessage + "}";
-                if (!_hasResult) return "";
-
-                if (_showDecimal)
-                {
-                    return ResultFrac.Magnitude.ToString();
-                }
-                else if (ResultFrac.Denominator == 1)
-                {
-                    return ResultFrac.Numerator.ToString();
-                }
-                else
-                {
-                    return @"\frac{" + ResultFrac.Numerator.ToString() + "}{" + ResultFrac.Denominator.ToString() + "}";
-                }
+                return Format(ResultValue, _showDecimal);
 
             }
         }
 
-        public Fraction ResultFrac { get; private set; }
+        static string Format(double v, bool forceDecimal) // needs a desperate refactor
+        {
+            if (!forceDecimal)
+            {
+                double a = Math.Abs(v), x = a;
+                long h0 = 0, h = 1, k0 = 1, k = 0;
+                for (int i = 0; i < 40; i++)   // continued fractions
+                {
+                    double t = Math.Floor(x);
+                    if (t > 1e12) break;
+                    (h0, h) = (h, (long)t * h + h0);
+                    (k0, k) = (k, (long)t * k + k0);
+                    if (k > 10000) break;
+                    if (Math.Abs(a - (double)h / k) <= 1e-12 * a)
+                    {
+                        string sign = v < 0 ? "-" : "";
+                        return k == 1 ? $"{sign}{h}" : $@"{sign}\frac{{{h}}}{{{k}}}";
+                    }
+                    x = 1 / (x - t);
+                }
+            }
+            string s = v.ToString("G12");
+            int e = s.IndexOf('E');
+            return e < 0 ? s : $@"{s[..e]}\times 10^{{{int.Parse(s[(e + 1)..])}}}";
+        }
+
+        public double ResultValue { get; private set; }
 
         public void Insert(Node node)
         {
@@ -187,7 +199,7 @@ namespace Calculator.WPF.Models
 
                 infix = InfixPreprocessor.Prepare(infix);
                 var postfix = RPNProcessing.Gen_RPN(infix);   
-                ResultFrac = RPNProcessing.ComputeRPN(postfix);
+                ResultValue = RPNProcessing.ComputeRPN(postfix);
 
                 _hasResult = true;
                 _hasError = false;
@@ -224,12 +236,10 @@ namespace Calculator.WPF.Models
                 Fraction xValue = MathTools.convertDoubleToFrac(x);
                 foreach (var token in infix)
                     if (token is VariableToken v)
-                        v.Value = xValue;                     // only the throwaway tokens change
+                        v.Value = x;                     // only the throwaway tokens change
 
                 var postfix = RPNProcessing.Gen_RPN(infix);
-                Fraction result = RPNProcessing.ComputeRPN(postfix);
-
-                return (double)result.Numerator / (double)result.Denominator;
+                return RPNProcessing.ComputeRPN(postfix);
             }
             catch (Exception)
             {

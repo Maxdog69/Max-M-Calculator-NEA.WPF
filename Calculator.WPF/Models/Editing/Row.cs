@@ -99,6 +99,10 @@ namespace Calculator.WPF.Models.Editing
             {
                 output.Add(new NumberToken(value));
             }
+            else
+            {
+                throw new InvalidOperationException("Invalid number in input");
+            }
         }
 
     }

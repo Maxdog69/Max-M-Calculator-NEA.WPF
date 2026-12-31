@@ -154,7 +154,7 @@ namespace Calculator.WPF.ViewModels
         {
             if (!CurrentExpression.Compute()) return; // don't add a failed expression to expression history
 
-            RecentAnswer = CurrentExpression.ResultFrac.Magnitude;
+            RecentAnswer = CurrentExpression.ResultValue;
             HasRecentAnswer = true;
 
             CurrentExpression.IsEditing = false;
