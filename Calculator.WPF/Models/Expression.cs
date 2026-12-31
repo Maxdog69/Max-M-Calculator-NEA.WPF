@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Text;
 using System.Runtime.CompilerServices;
 using Calculator.WPF.Models.Evaluation;
+using System.Windows;
 
 namespace Calculator.WPF.Models
 {
@@ -198,15 +199,21 @@ namespace Calculator.WPF.Models
             }
             catch (Exception error)
             {
+
                 _hasResult = false;
-                _hasError = true;
+                _hasError = true; // i think alot of this error stuff is a waste of time now since i've opted for messagebox rather than showing error in the result area
                 _errorMessage = error.Message;
-                OnPropertyChanged(nameof(ResultLaTeX));
+
+                MessageBox.Show(error.Message, "Math Error");
+
+                //OnPropertyChanged(nameof(ResultLaTeX)); // this line shows error message i think
+
+
                 return false;
             }
         }
 
-        public double ComputeFor(double x)
+        public double ComputeFor(double x) // used in graphing
         {
             try
             {

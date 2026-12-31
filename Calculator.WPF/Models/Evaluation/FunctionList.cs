@@ -163,11 +163,28 @@ namespace Calculator.WPF.Models.Evaluation
 
         public static double cos(double arg) // already checks for rad/deg bc it just calls sin
         {
-            return sin(pi/2 - arg);
+            bool radians = SettingsUtilities.ReadSetting("AngleMode") == "rad";
+            if (radians)
+            {
+                return sin(pi/2 - arg);
+            }
+            else
+            {
+                return sin(90 - arg);
+            }
+
         }
         public static double tan(double arg) // since sin and cos both work for rad/deg, so will tan
         {
-            return sin(arg) / cos(arg);
+
+            if (abs(cos(arg)) < 1e-6)
+            {
+                throw new InvalidOperationException("Out of domain");
+            }
+            else
+            {
+                return sin(arg) / cos(arg);
+            }
         }
 
         public static double arcsin(double arg) 
@@ -178,8 +195,16 @@ namespace Calculator.WPF.Models.Evaluation
             if (arg < -1 || arg > 1)
                 throw new InvalidOperationException("out of domain");
 
-            if (arg == 1) return pi / 2;
-            if (arg == -1) return -pi / 2;
+            if (radians)
+            {
+                if (arg == 1) return pi / 2;
+                else if (arg == -1) return -pi / 2;
+            }
+            else
+            {
+                if (arg == 1) return 90;
+                else if (arg == -1) return -90;
+            }
 
             double result = arg;
             double term = arg;
@@ -299,6 +324,11 @@ namespace Calculator.WPF.Models.Evaluation
         }
         public static double arccosh(double arg)
         {
+            if (arg < 1)
+            {
+                throw new InvalidOperationException("Outside of domain");
+            }
+
             return ln(arg + sqrt(MathTools.Power(arg, 2) - 1));
         }
         public static double arctanh(double arg)
@@ -315,16 +345,24 @@ namespace Calculator.WPF.Models.Evaluation
         //============================================================
         //Archie's chemistry
         //============================================================
-        public static double ph(double arg)
+        public static double ph(double arg) // idk about the domain of this
         {
             return -log10(arg);
         }
-        public static double kelvin(double arg) // celsius to degrees
+        public static double kelvin(double arg) // celsius to kelvin
         {
+            if (arg < 273.15)
+            {
+                throw new InvalidOperationException("Temperature too low");
+            }
             return arg + 273.15;
         }
-        public static double celsius(double arg)
+        public static double celsius(double arg) // kelvin to celsius
         {
+            if (arg < 0)
+            {
+                throw new InvalidOperationException("Temperature too low");
+            }
             return arg - 273.15;
         }
 
@@ -346,7 +384,7 @@ namespace Calculator.WPF.Models.Evaluation
         public static double fib(double arg) // this uses recursion though it is objectively a terrible way of doing it but it works for coursework requirements
         {
 
-            if (!double.IsInteger(arg))
+            if (!double.IsInteger(arg) || arg <= 0 )
             {
                 throw new InvalidOperationException("out of domain");
             }
