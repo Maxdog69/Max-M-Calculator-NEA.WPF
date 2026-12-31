@@ -1,4 +1,6 @@
-﻿using Calculator.WPF.Models.Editing;
+﻿using Calculator.WPF.Models;
+using Calculator.WPF.Models.Editing;
+using Calculator.WPF.Models.Evaluation;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -6,7 +8,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows.Input;
-using Calculator.WPF.Models;
 
 namespace Calculator.WPF.ViewModels
 {
@@ -34,6 +35,8 @@ namespace Calculator.WPF.ViewModels
                 OnPropertyChanged();
             }
         }
+
+
 
         private void UpdateEditingState()
         {
@@ -69,12 +72,10 @@ namespace Calculator.WPF.ViewModels
             else if (key == ")") { Expressions[CurrentExpressionEditing].Insert(new ParenNode(')')); }
             else if (key == "PI") { Expressions[CurrentExpressionEditing].Insert(ConstantNode.PI()); }
             else if (key == "E") { Expressions[CurrentExpressionEditing].Insert(ConstantNode.E()); }
-            else if (key == "SIN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
-            else if (key == "COS") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
-            else if (key == "TAN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
-            else if (key == "SQRT") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
-            else if (key == "LN") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
-            else if (key == "LOG") { Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key)); }
+            else if (FunctionLookup.Names.Contains(key))
+            {
+                Expressions[CurrentExpressionEditing].Insert(FunctionNode.FromName(key));
+            }
             else if (key == "EXP") { Expressions[CurrentExpressionEditing].InsertPower(); }
             else if (key == "SQR") { Expressions[CurrentExpressionEditing].InsertSquare(); }
             else if (key == "FRAC") { Expressions[CurrentExpressionEditing].InsertFraction(); }

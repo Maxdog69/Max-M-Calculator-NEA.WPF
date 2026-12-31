@@ -201,6 +201,12 @@ namespace Calculator.WPF.Models
                 var postfix = RPNProcessing.Gen_RPN(infix);   
                 ResultValue = RPNProcessing.ComputeRPN(postfix);
 
+                if (double.IsInfinity(ResultValue))
+                {
+                    throw new InvalidOperationException("Result too large");
+                }
+
+
                 _hasResult = true;
                 _hasError = false;
                 _isApproximate = Root.ContainsApproximate();

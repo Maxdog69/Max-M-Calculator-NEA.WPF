@@ -310,18 +310,6 @@ namespace Calculator.WPF.Models
             return convertDoubleToFrac(Power(b, e));
         }
 
-        public static double sqrt(double n, int PRECISION_MARKER = 100_000)
-        {
-
-            double x0 = 2;
-
-            for (int i = 0; i < PRECISION_MARKER; i++) // babilonian method to calculate square roots
-            {
-                x0 = 0.5 * (x0 + n / x0);
-            }
-
-            return x0;
-        }
 
         public static double Mod(double LHS, double RHS)
         {

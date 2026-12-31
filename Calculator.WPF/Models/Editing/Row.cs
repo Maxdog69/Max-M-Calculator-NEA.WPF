@@ -61,6 +61,7 @@ namespace Calculator.WPF.Models.Editing
         {
             string digits = "";
             Node previous = null;
+            int BracketDepth = 0;
 
             foreach (Node n in Nodes)
             {
@@ -69,6 +70,22 @@ namespace Calculator.WPF.Models.Editing
                     throw new InvalidOperationException("Cannot raise a power to another power, use brackets");
                 }
 
+                if (n is ParenNode p)
+                {
+                    if (p.Symbol == '(')
+                    {
+                        BracketDepth++;
+                    }
+                    else
+                    {
+                        BracketDepth--;
+                    }
+
+                    if (BracketDepth < 0)
+                    {
+                        throw new InvalidOperationException("Brackets do not match");                    }
+
+                }
 
                 if (n is DigitNode d)
                 {
@@ -82,6 +99,11 @@ namespace Calculator.WPF.Models.Editing
             }
 
             FlushDigits(ref digits, output);
+
+            if (BracketDepth > 0)
+            {
+                throw new InvalidOperationException("Brackets do not match");
+            }
 
         }
 

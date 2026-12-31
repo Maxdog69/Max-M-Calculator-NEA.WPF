@@ -8,7 +8,7 @@ namespace Calculator.WPF.Models.Evaluation
 {
     public class RPNProcessing
     {
-        static public List<RPNToken> TokeniseInfix(string infix) 
+        static public List<RPNToken> TokeniseInfix(string infix) // this method is not used but i dont want to delete it yet because im proud of it
         {
 
             List<RPNToken> tokens = new List<RPNToken>();
@@ -246,7 +246,7 @@ namespace Calculator.WPF.Models.Evaluation
 
 
         // purely for testing purposes, creating a method to display my tokenised infix quickly
-        static public void printList(List<RPNToken> tokens)
+        static public void printList(List<RPNToken> tokens) // i just like having lots of code even tho this not used at all
         {
             foreach (RPNToken token in tokens)
             {

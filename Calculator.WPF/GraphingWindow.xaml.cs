@@ -31,24 +31,7 @@ namespace Calculator.WPF
 
         }
 
-        private void SetRange_Click(object sender, RoutedEventArgs e)
-        {
-            var rangeInput = new GraphRangeScreen(_xMin, _xMax, _yMin, _yMax) { Owner = this };
-            if (rangeInput.ShowDialog() == true)
-            {
-                _xMin = rangeInput.XMin; _xMax = rangeInput.XMax;
-                _yMin = rangeInput.YMin; _yMax = rangeInput.YMax;
-                DrawAxes();
-                PlotFunction(x => _vm.Expressions[0].ComputeFor(x), Brushes.Blue);
-                PlotFunction(x => _vm.Expressions[1].ComputeFor(x), Brushes.Crimson);
-                PlotFunction(x => _vm.Expressions[2].ComputeFor(x), Brushes.Green);
-                PlotFunction(x => _vm.Expressions[3].ComputeFor(x), Brushes.Purple);
-                PlotFunction(x => _vm.Expressions[4].ComputeFor(x), Brushes.Orange);
-            }
-
-        }
-
-        private void drawbutton_Click(object sender, RoutedEventArgs e)
+        private void ReDraw()
         {
             DrawAxes();
             PlotFunction(x => _vm.Expressions[0].ComputeFor(x), Brushes.Blue);
@@ -56,6 +39,30 @@ namespace Calculator.WPF
             PlotFunction(x => _vm.Expressions[2].ComputeFor(x), Brushes.Green);
             PlotFunction(x => _vm.Expressions[3].ComputeFor(x), Brushes.Purple);
             PlotFunction(x => _vm.Expressions[4].ComputeFor(x), Brushes.Orange);
+        }
+
+        private void SetRange_Click(object sender, RoutedEventArgs e)
+        {
+            var rangeInput = new GraphRangeScreen(_xMin, _xMax, _yMin, _yMax) { Owner = this };
+            if (rangeInput.ShowDialog() == true)
+            {
+                _xMin = rangeInput.XMin; _xMax = rangeInput.XMax;
+                _yMin = rangeInput.YMin; _yMax = rangeInput.YMax;
+
+
+                if (_xMax > 5000)
+                {
+                    MessageBox.Show("Warning: π(x) may struggle as x is large ");
+                }
+
+                ReDraw();
+            }
+
+        }
+
+        private void drawbutton_Click(object sender, RoutedEventArgs e)
+        {
+            ReDraw();
         }
         
         private void GraphCanvas_SizeChanged(object sender, SizeChangedEventArgs e)

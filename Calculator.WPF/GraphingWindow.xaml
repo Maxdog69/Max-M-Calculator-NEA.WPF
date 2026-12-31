@@ -5,7 +5,6 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:wpfmath="clr-namespace:WpfMath.Controls;assembly=WpfMath"
         xmlns:vm="clr-namespace:Calculator.WPF.ViewModels"
-        xmlns:local="clr-namespace:Calculator.WPF.WPFControls"
         d:DataContext="{d:DesignInstance Type=vm:GraphingVM}"
         mc:Ignorable="d"
         Title="GraphingWindow" Height="900" Width="1600">

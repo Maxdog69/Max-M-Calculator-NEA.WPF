@@ -1,5 +1,6 @@
 ﻿using Calculator.WPF.Models;
 using Calculator.WPF.Models.Editing;
+using Calculator.WPF.Models.Evaluation;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
@@ -60,12 +61,10 @@ namespace Calculator.WPF.ViewModels
             else if (key == "PI") { CurrentExpression.Insert(ConstantNode.PI()); }
             else if (key == "E") { CurrentExpression.Insert(ConstantNode.E()); }
             else if (key == "SD") { ToggleLatestResult(); }
-            else if (key == "SIN") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
-            else if (key == "COS") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
-            else if (key == "TAN") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
-            else if (key == "LN") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
-            else if (key == "LOG") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
-            else if (key == "SQRT") { CurrentExpression.Insert(FunctionNode.FromName(key)); }
+            else if (FunctionLookup.Names.Contains(key))
+            {
+                CurrentExpression.Insert(FunctionNode.FromName(key));
+            }
             else if (key == "EXP") { CurrentExpression.InsertPower(); }
             else if (key == "SQR") { CurrentExpression.InsertSquare(); }
             else if (key == "FRAC") { CurrentExpression.InsertFraction(); }
@@ -97,7 +96,7 @@ namespace Calculator.WPF.ViewModels
             {
                 if (HasRecentAnswer)
                 {
-                    CurrentExpression.Insert(new ConstantNode(@" \mathrm{ANS}\,  ", RecentAnswer));
+                    CurrentExpression.Insert(new ConstantNode(@" \mathrm{ANS}\,  ", RecentAnswer, false));
                 }
                 else
                 {
@@ -109,7 +108,7 @@ namespace Calculator.WPF.ViewModels
             {
                 if (HasStoredVar)
                 {
-                    CurrentExpression.Insert(new ConstantNode(@" x  ", StoredVar));
+                    CurrentExpression.Insert(new ConstantNode(@" x  ", StoredVar, false));
                 }
                 else
                 {

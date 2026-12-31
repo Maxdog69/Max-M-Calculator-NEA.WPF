@@ -139,12 +139,13 @@ namespace Calculator.WPF.Models.Editing
         private double _value;
 
 
-        public override bool isApproximate => true;
+        public bool isApproximate;
 
-        public ConstantNode(string latex, double value)
+        public ConstantNode(string latex, double value, bool Approximate = true)
         {
             _latex = latex;
             _value = value;
+            isApproximate = Approximate;
         }
 
         public static ConstantNode PI() => new(@"\pi ", FunctionList.pi);

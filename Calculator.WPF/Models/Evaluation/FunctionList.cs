@@ -432,6 +432,14 @@ namespace Calculator.WPF.Models.Evaluation
 
         public static double pix(double arg)
         {
+
+            // need to do something about domain here because otherwise the graph crashes if you zoom out too much
+
+            if (arg >= 350_000)
+            {
+                throw new InvalidOperationException("input too large pi(x) will be too slow");
+            }
+
             if (arg <= 0)
             {
                 return 0;
@@ -515,6 +523,11 @@ namespace Calculator.WPF.Models.Evaluation
         public static double sqrt(double arg)
         {
 
+            if (double.IsInfinity(arg))
+            {
+                throw new InvalidOperationException("Input too large");
+            }
+
             double x = arg;
 
             if (x < 0)
@@ -548,6 +561,12 @@ namespace Calculator.WPF.Models.Evaluation
 
         public static double ln(double arg)
         {
+
+            if (double.IsInfinity(arg))
+            {
+                throw new InvalidOperationException("Input too large");
+            }
+
             double x = arg;
 
             if (x <= 0)
