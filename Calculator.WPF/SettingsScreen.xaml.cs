@@ -111,12 +111,7 @@ namespace Calculator.WPF
 
         private void ResetToDefaultsClicked(object sender, RoutedEventArgs e)
         {
-            AngleMode = SettingsUtilities.DefaultAngleMode;
-            RoundingMode = SettingsUtilities.DefaultRoundingMode;
-            ShowGridlines = SettingsUtilities.DefaultShowGridlines;
-            ConstantPrecision = SettingsUtilities.DefaultConstantPrecision;
-            SaveBetweenSessions = "yes";
-            UpdateButtons();
+            SaveBetweenSessions = SettingsUtilities.DefaultSaveBetweenSessions;
 
         }
     }

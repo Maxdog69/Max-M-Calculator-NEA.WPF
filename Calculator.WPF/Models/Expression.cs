@@ -60,6 +60,11 @@ namespace Calculator.WPF.Models
         {
             get
             {
+                if (IsEditing)
+                {
+                    return "";
+                }
+
                 return Format(ResultValue, _showDecimal);
 
             }

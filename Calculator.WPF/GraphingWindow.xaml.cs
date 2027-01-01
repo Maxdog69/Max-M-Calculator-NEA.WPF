@@ -50,7 +50,7 @@ namespace Calculator.WPF
                 _yMin = rangeInput.YMin; _yMax = rangeInput.YMax;
 
 
-                if (_xMax > 5000)
+                if (_xMax > 5000) // i dont like this
                 {
                     MessageBox.Show("Warning: π(x) may struggle as x is large ");
                 }
